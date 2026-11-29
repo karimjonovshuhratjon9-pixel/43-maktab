@@ -224,7 +224,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, openLoginModal }) 
                       <div className="font-semibold text-white">Maktab rahbariyati:</div>
                       <div className="text-slate-400 mt-0.5">
                         Direktor: <strong className="text-slate-200">Sheraliyev Axrorbek</strong> <br />
-                        Zamdirektor: <strong className="text-slate-200">Boymatov To‘lqinjon</strong>
+                        Direktor o‘rinbosari: <strong className="text-slate-200">Boymatov To‘lqinjon</strong>
                       </div>
                     </div>
                   </div>

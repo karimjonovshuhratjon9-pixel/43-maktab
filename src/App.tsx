@@ -158,7 +158,7 @@ function AppContent() {
   const newsSlug = isNewsDetail ? currentRoute.replace('news/', '') : null;
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-slate-50 text-slate-900 font-sans">
+    <div className="min-h-screen flex flex-col justify-between bg-slate-50 text-slate-900 font-sans w-full overflow-x-clip">
       <Navbar
         currentRoute={currentRoute}
         navigate={navigate}
@@ -166,7 +166,7 @@ function AppContent() {
         telegramChannel={schoolInfo?.telegramChannel}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 min-w-0 w-full">
         {currentRoute === 'home' && (
           <HomePage navigate={navigate} openLoginModal={() => setIsLoginModalOpen(true)} />
         )}

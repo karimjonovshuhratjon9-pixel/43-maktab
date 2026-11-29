@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   GraduationCap, 
   ShieldCheck, 
@@ -14,6 +14,7 @@ import {
   LogIn, 
   LogOut,
   ChevronRight,
+  ChevronDown,
   User as UserIcon,
   Film
 } from 'lucide-react';
@@ -47,46 +48,84 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
     { label: 'Aloqa', route: 'contact', icon: Phone },
   ];
 
+  const primaryNavLinks = [
+    { label: 'Bosh sahifa', route: 'home', icon: BookOpen },
+    { label: 'Dars jadvali', route: 'schedule', icon: Calendar, highlight: true },
+    { label: 'Maktab haqida', route: 'about', icon: Users },
+    { label: 'O‘qituvchilar', route: 'teachers', icon: Users },
+    { label: 'Yangiliklar', route: 'news', icon: Bell },
+  ];
+
+  const secondaryNavLinks = [
+    { label: 'Maktab faxrlari', route: 'achievements', icon: Award },
+    { label: 'Videolar', route: 'videos', icon: Film },
+    { label: 'E‘lonlar', route: 'announcements', icon: Bell },
+    { label: 'Galereya', route: 'gallery', icon: ImageIcon },
+    { label: 'Aloqa', route: 'contact', icon: Phone },
+  ];
+
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const isSecondaryActive = secondaryNavLinks.some(link => link.route === currentRoute);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
   const handleNavClick = (route: string) => {
     navigate(route);
     setMobileMenuOpen(false);
+    setDropdownOpen(false);
   };
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white shadow-md">
+      <header className="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white shadow-md w-full">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-20 gap-2 sm:gap-4">
             {/* Logo */}
             <div 
               onClick={() => handleNavClick('home')}
-              className="flex items-center gap-3 cursor-pointer group select-none"
+              className="flex items-center gap-3 cursor-pointer group select-none shrink-0"
             >
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-800 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform duration-200 border border-blue-400/30">
-                <GraduationCap className="w-6 h-6 text-white" />
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-800 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform duration-200 border border-blue-400/30">
+                <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
               </div>
               <div className="flex flex-col">
-                <span className="font-extrabold text-xl tracking-tight text-white flex items-center gap-1.5">
+                <span className="font-extrabold text-lg sm:text-xl tracking-tight text-white flex items-center gap-1.5">
                   43-MAKTAB
                   <span className="text-[10px] uppercase font-bold tracking-widest bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded-full border border-blue-500/30">
                     Rasmiy
                   </span>
                 </span>
-                <span className="text-xs text-slate-400 font-medium hidden sm:inline">
+                <span className="text-xs text-slate-400 font-medium hidden md:inline">
                   Bilim, tarbiya va kelajak sari
                 </span>
               </div>
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2">
-              {navLinks.map((link) => {
+            <nav className="hidden lg:flex items-center space-x-1">
+              {primaryNavLinks.map((link) => {
                 const isActive = currentRoute === link.route;
                 return (
                   <button
                     key={link.route}
                     onClick={() => handleNavClick(link.route)}
-                    className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-150 flex items-center gap-1.5 ${
+                    className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-150 flex items-center gap-1.5 whitespace-nowrap ${
                       isActive
                         ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
                         : link.highlight
@@ -98,21 +137,62 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
                   </button>
                 );
               })}
+
+              {/* Bo'limlar Dropdown */}
+              <div className="relative" ref={dropdownRef}>
+                <button
+                  type="button"
+                  onClick={() => setDropdownOpen(!dropdownOpen)}
+                  className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-150 flex items-center gap-1.5 whitespace-nowrap ${
+                    isSecondaryActive
+                      ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                      : dropdownOpen
+                      ? 'bg-slate-800 text-white'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
+                  }`}
+                >
+                  <span>Bo‘limlar</span>
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`} />
+                </button>
+
+                {dropdownOpen && (
+                  <div className="absolute left-0 mt-2 w-52 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl py-1.5 z-50 backdrop-blur-xl">
+                    {secondaryNavLinks.map((link) => {
+                      const Icon = link.icon;
+                      const isActive = currentRoute === link.route;
+                      return (
+                        <button
+                          key={link.route}
+                          onClick={() => handleNavClick(link.route)}
+                          className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 text-xs font-semibold transition-colors text-left ${
+                            isActive
+                              ? 'bg-blue-600 text-white font-bold'
+                              : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                          }`}
+                        >
+                          <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-blue-400'}`} />
+                          <span>{link.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </nav>
 
             {/* User Auth Controls & Telegram */}
-            <div className="hidden lg:flex items-center gap-2.5">
+            <div className="hidden lg:flex items-center gap-2.5 shrink-0">
               <a
                 href={formatTelegramUrl(telegramChannel)}
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Rasmiy Telegram kanalga ulanish"
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 hover:text-white text-xs font-bold border border-sky-500/30 transition-all shadow-sm"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 hover:text-white text-xs font-bold border border-sky-500/30 transition-all shadow-sm shrink-0 whitespace-nowrap"
               >
-                <TelegramIcon className="w-4 h-4 text-sky-400" />
-                <span className="hidden xl:inline">TG Kanal:</span>
+                <TelegramIcon className="w-4 h-4 text-sky-400 shrink-0" />
+                <span className="hidden xl:inline">TG:</span>
                 <span>{formatTelegramHandle(telegramChannel)}</span>
-                <ExternalLink className="w-3 h-3 text-sky-400" />
+                <ExternalLink className="w-3 h-3 text-sky-400 shrink-0" />
               </a>
 
               {user ? (
