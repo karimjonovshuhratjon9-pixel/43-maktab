@@ -1,4 +1,5 @@
-export type UserRole = 'ADMIN' | 'STUDENT';
+export type UserRole = 'super_admin' | 'admin' | 'teacher' | 'student';
+export type UserStatus = 'active' | 'suspended';
 
 export interface SchoolInfo {
   name: string;
@@ -22,9 +23,106 @@ export interface User {
   id: string;
   username: string;
   role: UserRole;
+  status?: UserStatus;
   fullName: string;
+  className?: string;
+  subject?: string;
   email?: string;
+  bio?: string;
   phone?: string;
+  avatarUrl?: string;
+  assignedClasses?: TeacherClassAssignment[];
+  preferences?: {
+    compactSidebar?: boolean;
+    notificationsEnabled?: boolean;
+  };
+  createdAt: string;
+}
+
+export interface StudentRecord {
+  id: string;
+  profileId?: string;
+  fullName: string;
+  className: string;
+  studentCode?: string;
+  parentPhone?: string;
+  status: 'active' | 'inactive' | 'transferred';
+  createdAt: string;
+}
+
+export interface TeacherClassAssignment {
+  id: string;
+  teacherId: string;
+  teacherName?: string;
+  teacherUsername?: string;
+  className: string;
+  subject?: string;
+  isHomeroom?: boolean;
+  assignedBy?: string;
+  createdAt: string;
+}
+
+export type AttendanceStatus = 'present' | 'excused' | 'unexcused' | 'late';
+
+export interface AttendanceSession {
+  id: string;
+  className: string;
+  sessionDate: string;
+  lessonNumber: number;
+  subject?: string;
+  teacherId: string;
+  teacherName: string;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+  summary?: {
+    total: number;
+    present: number;
+    excused: number;
+    unexcused: number;
+    late: number;
+  };
+}
+
+export interface AttendanceRecord {
+  id: string;
+  sessionId: string;
+  studentId: string;
+  studentName: string;
+  className: string;
+  sessionDate: string;
+  lessonNumber: number;
+  status: AttendanceStatus;
+  note?: string;
+  markedBy: string;
+  markedByName: string;
+  updatedAt: string;
+}
+
+export interface AttendanceDashboardStats {
+  date: string;
+  totalClasses: number;
+  markedCount: number;
+  unmarkedCount: number;
+  markedClasses: string[];
+  unmarkedClasses: string[];
+  todayTotals: { present: number; excused: number; unexcused: number; late: number; total: number };
+  overallTotals: { present: number; excused: number; unexcused: number; late: number; total: number };
+  attendanceRate: number;
+  todaySessionsCount: number;
+  totalSessionsCount: number;
+}
+
+export interface AuditLogEntry {
+  id: string;
+  actorId: string;
+  actorUsername: string;
+  actorRole: UserRole | 'system';
+  action: string;
+  entityType: string;
+  entityId?: string;
+  details: string;
+  metadata?: Record<string, any>;
   createdAt: string;
 }
 
@@ -116,6 +214,8 @@ export interface Announcement {
   createdAt: string;
 }
 
+export type EventCategory = 'IT' | 'AI' | 'Zakovat' | "Ta'lim" | 'Sport' | 'Maktab tadbirlari' | 'Boshqa';
+
 export interface SchoolEvent {
   id: string;
   title: string;
@@ -124,8 +224,21 @@ export interface SchoolEvent {
   startTime: string;
   endTime?: string;
   location: string;
-  category: string;
+  category: EventCategory | string;
   imageUrl?: string;
+  maxParticipants?: number;
+  participantsCount?: number;
+  isRegistered?: boolean;
+  createdAt: string;
+}
+
+export interface EventRegistration {
+  id: string;
+  eventId: string;
+  userId: string;
+  username: string;
+  fullName: string;
+  className?: string;
   createdAt: string;
 }
 
@@ -166,7 +279,7 @@ export interface SchoolVideo {
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'Maktab' | 'Tadbirlar' | 'Sport' | 'Olimpiadalar' | 'O\'quv jarayoni';
+  category: 'Maktab' | 'Tadbirlar' | 'Sport' | 'Olimpiadalar' | "O'quv jarayoni";
   imageUrl: string;
   description?: string;
   createdAt: string;
@@ -186,16 +299,26 @@ export interface ContactMessage {
 export interface AdminStats {
   totalStudents?: number;
   totalTeachers: number;
+  totalTeacherUsers?: number;
+  attendanceRateToday?: number;
+  markedClassesToday?: number;
   totalClasses: number;
   activeScheduleVersion: string;
   totalNews: number;
   totalAnnouncements: number;
   totalGallery?: number;
   totalEvents?: number;
+  totalReports?: number;
+  pendingReports?: number;
+  totalLibrary?: number;
+  totalStudentVoice?: number;
+  totalDigitalReports?: number;
+  totalAiQueries?: number;
   totalAchievements?: number;
   totalVideos?: number;
   unreadMessages: number;
   totalMessages: number;
+  firstLessonStartTime?: string;
 }
 
 export interface ActivityLog {
@@ -220,4 +343,169 @@ export interface ExcelPreview {
     subject: string;
   }[];
   parsedItems: Omit<ScheduleItem, 'id' | 'scheduleVersionId'>[];
+}
+
+// --- Digital Ecosystem Frontend Types ---
+
+export type SmartReportCategory = 'IT' | 'Internet' | 'Texnik qurilmalar' | 'Maktab infratuzilmasi' | 'Boshqa';
+export type SmartReportStatus = 'Yuborildi' | "Ko'rib chiqilmoqda" | 'Jarayonda' | 'Hal qilindi' | 'Rad etildi';
+
+export interface SmartReportHistoryEntry {
+  status: SmartReportStatus;
+  note?: string;
+  changedBy: string;
+  changedAt: string;
+}
+
+export interface SmartReport {
+  id: string;
+  userId: string;
+  authorName: string;
+  authorUsername: string;
+  className?: string;
+  title: string;
+  description: string;
+  category: SmartReportCategory;
+  location: string;
+  imageUrl?: string;
+  status: SmartReportStatus;
+  adminComment?: string;
+  statusHistory: SmartReportHistoryEntry[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type LibraryCategory =
+  | 'IT'
+  | 'AI'
+  | 'Dasturlash'
+  | 'Informatika'
+  | 'Fanlar'
+  | 'Elektron kitoblar'
+  | 'Video darslar'
+  | "Qo'llanmalar";
+
+export type LibraryResourceType = 'PDF' | 'Video' | 'Maqola' | "Qo'llanma" | 'Taqdimot';
+
+export interface LibraryResource {
+  id: string;
+  title: string;
+  description: string;
+  category: LibraryCategory;
+  resourceType: LibraryResourceType;
+  author: string;
+  fileUrl?: string;
+  externalUrl?: string;
+  previewText?: string;
+  fileSize?: string;
+  downloads: number;
+  createdAt: string;
+}
+
+export type VoiceCategory = 'IT' | "Ta'lim" | 'Maktab infratuzilmasi' | 'Tadbirlar' | 'Innovatsiya' | 'Boshqa';
+export type VoiceStatus = 'Yangi' | "Ko'rib chiqilmoqda" | 'Qabul qilindi' | 'Amalga oshirilmoqda' | 'Yakunlandi' | 'Rad etildi';
+
+export interface StudentVoiceProposal {
+  id: string;
+  userId: string;
+  authorName: string;
+  className?: string;
+  title: string;
+  description: string;
+  category: VoiceCategory;
+  status: VoiceStatus;
+  adminResponse?: string;
+  votesCount: number;
+  hasVoted: boolean;
+  isModeratedHidden?: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type DigitalReportType = 'IT faoliyati' | 'AI faoliyati' | 'Tadbirlar' | 'Digital initiatives';
+export type DigitalReportPeriod = 'Oylik' | 'Choraklik';
+export type DigitalReportStatus = 'published' | 'draft' | 'archived';
+
+export interface DigitalReport {
+  id: string;
+  title: string;
+  reportType: DigitalReportType;
+  periodType: DigitalReportPeriod;
+  periodLabel: string;
+  summary: string;
+  activities: string[];
+  achievements: string[];
+  challenges: string[];
+  nextSteps: string[];
+  supportingUrl?: string;
+  status: DigitalReportStatus;
+  authorName: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type NotificationType = 'event' | 'report' | 'voice' | 'announcement' | 'library';
+
+export interface EcosystemNotification {
+  id: string;
+  type: NotificationType;
+  title: string;
+  message: string;
+  linkModule?: string;
+  targetUserId?: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
+export interface AiChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  createdAt: string;
+}
+
+export interface AiConversation {
+  id: string;
+  userId: string;
+  title: string;
+  messages: AiChatMessage[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SchoolPulseData {
+  overview: {
+    totalClasses: number;
+    totalScheduleLessons: number;
+    totalTeachers: number;
+    totalNews: number;
+    totalAnnouncements: number;
+    totalEvents: number;
+    totalEventRegistrations: number;
+    totalReports: number;
+    resolvedReports: number;
+    totalLibraryResources: number;
+    totalLibraryDownloads: number;
+    totalStudentVoice: number;
+    totalDigitalReports: number;
+    totalAiQueries: number;
+    lastAiQueryAt: string | null;
+  };
+  reportStatusCounts: Record<string, number>;
+  reportCategoryCounts: Record<string, number>;
+  libraryCategoryCounts: Record<string, number>;
+  voiceStatusCounts: Record<string, number>;
+  eventCategoryCounts: Record<string, number>;
+  recentEvents?: SchoolEvent[];
+  recentNews?: { id: string; slug: string; title: string; category?: string; publishedAt: string }[];
+  recentLibrary?: LibraryResource[];
+  recentVoice?: { id: string; title: string; category: string; status: string; votesCount: number; createdAt: string }[];
+}
+
+export interface GlobalSearchResult {
+  id: string;
+  type: 'news' | 'event' | 'library' | 'teacher' | 'voice' | 'report' | 'digital-report';
+  title: string;
+  subtitle: string;
+  module: string;
 }

@@ -3,6 +3,7 @@ import { Bell, Plus, Edit2, Trash2, X, Eye, Search, CheckCircle2, AlertCircle } 
 import { useAuth } from '../../context/AuthContext.tsx';
 import { NewsArticle } from '../../types/index.ts';
 import { ConfirmModal } from '../../components/ConfirmModal.tsx';
+import campusHeroImg from '../../assets/images/campus_hero_43_1796051938055.jpg';
 
 export const AdminNews: React.FC = () => {
   const { token, user } = useAuth();
@@ -54,7 +55,7 @@ export const AdminNews: React.FC = () => {
       title: '',
       summary: '',
       content: '',
-      coverImage: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1000&q=80',
+      coverImage: campusHeroImg,
       category: "O'quv jarayoni",
       author: user?.fullName || "Maktab Ma'muriyati",
     });
@@ -222,7 +223,7 @@ export const AdminNews: React.FC = () => {
             >
               <div className="flex items-center gap-4">
                 <img
-                  src={item.coverImage || 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1000&q=80'}
+                  src={item.coverImage || campusHeroImg}
                   alt={item.title}
                   className="w-16 h-16 rounded-2xl object-cover shrink-0 border border-slate-800"
                 />

@@ -187,7 +187,7 @@ export const AdminAchievements: React.FC = () => {
       className: formData.className.trim(),
       place: formData.place.trim(),
       year: Number(formData.year),
-      imageUrl: formData.imageUrl.trim() || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+      imageUrl: formData.imageUrl.trim() || '/default-teacher.png',
       achievementDetails: formData.description.trim(),
       description: formData.description.trim(),
       isVisible: formData.isVisible,
@@ -357,7 +357,7 @@ export const AdminAchievements: React.FC = () => {
                         alt={item.studentName}
                         onError={(e) => {
                           // Fallback placeholder
-                          (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';
+                          (e.target as HTMLImageElement).src = '/default-teacher.png';
                         }}
                         className="w-14 h-14 rounded-2xl object-cover border border-slate-700 shrink-0 bg-slate-800"
                       />

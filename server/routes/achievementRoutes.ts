@@ -69,7 +69,7 @@ router.post('/', requireAdmin, (req: AuthenticatedRequest, res: Response) => {
       year: Number(year) || new Date().getFullYear(),
       className: (className || '').trim(),
       category: (category || 'Olimpiada').trim(),
-      imageUrl: (imageUrl || '').trim() || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+      imageUrl: (imageUrl || '').trim() || '/default-avatar.png',
       achievementDetails: details,
       description: details,
       isVisible: isVisible !== false,

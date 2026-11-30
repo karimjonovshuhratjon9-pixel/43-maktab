@@ -1,28 +1,31 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { 
-  GraduationCap, 
-  ShieldCheck, 
-  Menu, 
-  X, 
-  Calendar, 
-  BookOpen, 
-  Users, 
-  Bell, 
-  Award, 
-  Image as ImageIcon, 
-  Phone, 
-  LogIn, 
+import {
+  ShieldCheck,
+  Menu,
+  X,
+  Calendar,
+  BookOpen,
+  Users,
+  Bell,
+  Award,
+  Image as ImageIcon,
+  Phone,
+  LogIn,
   LogOut,
   ChevronRight,
   ChevronDown,
-  User as UserIcon,
-  Film
+  Film,
+  Sparkles,
+  LayoutDashboard,
+  ExternalLink,
+  Crown,
+  BookOpenCheck,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
-
+import { useDemo } from '../context/DemoContext.tsx';
 import { TelegramIcon } from './TelegramIcon.tsx';
 import { formatTelegramUrl, formatTelegramHandle } from '../utils/telegram.ts';
-import { ExternalLink } from 'lucide-react';
+import emblemImage from '../assets/images/school_emblem_43_1796051938292.jpg';
 
 interface NavbarProps {
   currentRoute: string;
@@ -32,21 +35,9 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLoginModal, telegramChannel }) => {
-  const { user, isAdmin, isStudent, studentProfile, logout } = useAuth();
+  const { user, isSuperAdmin, isAdmin, isTeacher, isStudent, studentProfile, logout } = useAuth();
+  const { enterDemoMode } = useDemo();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const navLinks = [
-    { label: 'Bosh sahifa', route: 'home', icon: BookOpen },
-    { label: 'Dars jadvali', route: 'schedule', icon: Calendar, highlight: true },
-    { label: 'Maktab haqida', route: 'about', icon: Users },
-    { label: 'O‘qituvchilar', route: 'teachers', icon: Users },
-    { label: 'Maktab faxrlari', route: 'achievements', icon: Award },
-    { label: 'Videolar', route: 'videos', icon: Film },
-    { label: 'Yangiliklar', route: 'news', icon: Bell },
-    { label: 'E‘lonlar', route: 'announcements', icon: Bell },
-    { label: 'Galereya', route: 'gallery', icon: ImageIcon },
-    { label: 'Aloqa', route: 'contact', icon: Phone },
-  ];
 
   const primaryNavLinks = [
     { label: 'Bosh sahifa', route: 'home', icon: BookOpen },
@@ -57,6 +48,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
   ];
 
   const secondaryNavLinks = [
+    { label: 'School Pulse', route: 'pulse', icon: Sparkles },
+    { label: '43 AI Assistant', route: 'ai', icon: Sparkles },
+    { label: 'Event Center', route: 'events', icon: Calendar },
+    { label: 'Digital Library', route: 'library', icon: BookOpen },
+    { label: 'Digital Map', route: 'map', icon: Sparkles },
     { label: 'Maktab faxrlari', route: 'achievements', icon: Award },
     { label: 'Videolar', route: 'videos', icon: Film },
     { label: 'E‘lonlar', route: 'announcements', icon: Bell },
@@ -64,9 +60,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
     { label: 'Aloqa', route: 'contact', icon: Phone },
   ];
 
+  const navLinks = [...primaryNavLinks, ...secondaryNavLinks];
+
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const isSecondaryActive = secondaryNavLinks.some(link => link.route === currentRoute);
+  const isSecondaryActive = secondaryNavLinks.some((link) => link.route === currentRoute);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -93,44 +91,44 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white shadow-md w-full">
+      <header className="sticky top-0 z-40 glass-panel border-b border-white/10 text-white w-full">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 gap-2 sm:gap-4">
+          <div className="flex items-center justify-between h-20 gap-3">
             {/* Logo */}
-            <div 
+            <div
               onClick={() => handleNavClick('home')}
               className="flex items-center gap-3 cursor-pointer group select-none shrink-0"
             >
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-800 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform duration-200 border border-blue-400/30">
-                <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-              </div>
+              <img
+                src={emblemImage}
+                alt="43-Maktab"
+                className="w-10 h-10 rounded-xl object-cover border border-white/15 shadow-lg shadow-blue-900/30 group-hover:scale-105 transition-transform"
+              />
               <div className="flex flex-col">
-                <span className="font-extrabold text-lg sm:text-xl tracking-tight text-white flex items-center gap-1.5">
+                <span className="font-extrabold text-base sm:text-lg tracking-tight text-white whitespace-nowrap">
                   43-MAKTAB
-                  <span className="text-[10px] uppercase font-bold tracking-widest bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded-full border border-blue-500/30">
-                    Rasmiy
-                  </span>
                 </span>
-                <span className="text-xs text-slate-400 font-medium hidden md:inline">
-                  Bilim, tarbiya va kelajak sari
+                <span className="text-[11px] font-mono text-cyan-400 hidden sm:inline whitespace-nowrap">
+                  DIGITAL ECOSYSTEM
                 </span>
               </div>
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center space-x-1">
+            <nav className="hidden lg:flex items-center gap-1">
               {primaryNavLinks.map((link) => {
                 const isActive = currentRoute === link.route;
                 return (
                   <button
                     key={link.route}
+                    type="button"
                     onClick={() => handleNavClick(link.route)}
-                    className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-150 flex items-center gap-1.5 whitespace-nowrap ${
+                    className={`px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all whitespace-nowrap ${
                       isActive
-                        ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                        ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25'
                         : link.highlight
-                        ? 'text-blue-400 hover:text-white hover:bg-slate-800 font-bold border border-blue-500/30 bg-blue-950/30'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
+                        ? 'text-cyan-300 hover:text-white bg-cyan-500/10 border border-cyan-500/25'
+                        : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
                     }`}
                   >
                     {link.label}
@@ -143,34 +141,35 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
                 <button
                   type="button"
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-150 flex items-center gap-1.5 whitespace-nowrap ${
+                  className={`px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap ${
                     isSecondaryActive
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                      ? 'bg-blue-600 text-white'
                       : dropdownOpen
-                      ? 'bg-slate-800 text-white'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
+                      ? 'bg-white/[0.08] text-white'
+                      : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
                   }`}
                 >
                   <span>Bo‘limlar</span>
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 {dropdownOpen && (
-                  <div className="absolute left-0 mt-2 w-52 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl py-1.5 z-50 backdrop-blur-xl">
+                  <div className="absolute left-0 mt-2 w-56 rounded-2xl glass-panel border border-white/15 shadow-2xl py-1.5 z-50">
                     {secondaryNavLinks.map((link) => {
                       const Icon = link.icon;
                       const isActive = currentRoute === link.route;
                       return (
                         <button
                           key={link.route}
+                          type="button"
                           onClick={() => handleNavClick(link.route)}
-                          className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 text-xs font-semibold transition-colors text-left ${
+                          className={`w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold transition-colors text-left ${
                             isActive
-                              ? 'bg-blue-600 text-white font-bold'
-                              : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                              ? 'bg-blue-600 text-white'
+                              : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
                           }`}
                         >
-                          <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-blue-400'}`} />
+                          <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-cyan-400'}`} />
                           <span>{link.label}</span>
                         </button>
                       );
@@ -180,87 +179,114 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
               </div>
             </nav>
 
-            {/* User Auth Controls & Telegram */}
-            <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+            {/* Right Controls */}
+            <div className="hidden lg:flex items-center gap-2 shrink-0">
               <a
                 href={formatTelegramUrl(telegramChannel)}
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Rasmiy Telegram kanalga ulanish"
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 hover:text-white text-xs font-bold border border-sky-500/30 transition-all shadow-sm shrink-0 whitespace-nowrap"
+                className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/25 text-xs font-semibold transition-all whitespace-nowrap shrink-0"
               >
                 <TelegramIcon className="w-4 h-4 text-sky-400 shrink-0" />
-                <span className="hidden xl:inline">TG:</span>
-                <span>{formatTelegramHandle(telegramChannel)}</span>
-                <ExternalLink className="w-3 h-3 text-sky-400 shrink-0" />
+                <span className="hidden xl:inline">{formatTelegramHandle(telegramChannel)}</span>
               </a>
 
+              <button
+                type="button"
+                onClick={() => handleNavClick('dashboard')}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-cyan-300 whitespace-nowrap shrink-0 transition-colors"
+              >
+                <LayoutDashboard className="w-3.5 h-3.5" />
+                <span>Ekotizim</span>
+              </button>
+
               {user ? (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
+                  {isSuperAdmin && (
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick('super-admin')}
+                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 border border-amber-500/35 hover:from-amber-500/30 hover:to-orange-500/30 whitespace-nowrap"
+                    >
+                      <Crown className="w-4 h-4" />
+                      <span>Super Admin</span>
+                    </button>
+                  )}
+
                   {isAdmin && (
                     <button
+                      type="button"
                       onClick={() => handleNavClick('admin')}
-                      className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-bold border transition-all ${
-                        currentRoute.startsWith('admin')
-                          ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-md shadow-amber-500/30'
-                          : 'bg-amber-500/10 text-amber-300 border-amber-500/30 hover:bg-amber-500/20'
-                      }`}
+                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 whitespace-nowrap"
                     >
-                      <ShieldCheck className="w-4 h-4 text-amber-400" />
-                      Admin Panel
+                      <ShieldCheck className="w-4 h-4" />
+                      <span>Admin</span>
+                    </button>
+                  )}
+
+                  {isTeacher && (
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick('teacher')}
+                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-violet-500/15 text-violet-300 border border-violet-500/30 hover:bg-violet-500/25 whitespace-nowrap"
+                    >
+                      <BookOpenCheck className="w-4 h-4" />
+                      <span>O‘qituvchi Paneli</span>
                     </button>
                   )}
 
                   {isStudent && (
                     <button
-                      onClick={() => handleNavClick('student')}
-                      className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-bold border transition-all ${
-                        currentRoute === 'student'
-                          ? 'bg-emerald-600 text-white border-emerald-500 shadow-md shadow-emerald-500/30'
-                          : 'bg-emerald-950/40 text-emerald-300 border-emerald-600/40 hover:bg-emerald-900/40'
-                      }`}
+                      type="button"
+                      onClick={() => handleNavClick('dashboard')}
+                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap"
                     >
-                      <GraduationCap className="w-4 h-4 text-emerald-400" />
-                      <span>{studentProfile?.className || 'O\'quvchi'}</span>
+                      <BookOpenCheck className="w-4 h-4" />
+                      <span>{user.className || studentProfile?.className || 'Kabinet'}</span>
                     </button>
                   )}
 
                   <button
-                    onClick={logout}
+                    type="button"
+                    onClick={() => logout()}
                     title="Chiqish"
-                    className="p-2 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-lg transition-colors border border-slate-800"
+                    className="p-2 text-slate-400 hover:text-rose-400 hover:bg-white/[0.06] rounded-xl border border-white/10"
                   >
                     <LogOut className="w-4 h-4" />
                   </button>
                 </div>
               ) : (
                 <button
-                  onClick={openLoginModal}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  type="button"
+                  onClick={() => navigate('login')}
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs xl:text-sm font-bold bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white shadow-lg shadow-blue-900/30 whitespace-nowrap shrink-0 transition-all"
                 >
                   <LogIn className="w-4 h-4" />
-                  Kirish
+                  <span>Kirish</span>
                 </button>
               )}
             </div>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile Controls */}
             <div className="flex items-center gap-2 lg:hidden">
               {!user && (
                 <button
+                  type="button"
                   onClick={openLoginModal}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-blue-600 text-white rounded-lg shadow-sm"
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-blue-600 text-white rounded-xl"
                 >
                   <LogIn className="w-3.5 h-3.5" />
-                  Kirish
+                  <span>Kirish</span>
                 </button>
               )}
               <button
+                type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label="Menyu ochish"
-                className="p-2.5 rounded-lg bg-slate-800 text-slate-200 hover:text-white border border-slate-700 focus:outline-none"
+                aria-label="Menyuni ochish"
+                className="p-2.5 rounded-xl bg-white/[0.06] text-slate-200 border border-white/10"
               >
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
@@ -270,143 +296,112 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div 
-            className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <div className="fixed inset-y-0 right-0 max-w-xs w-full bg-slate-900 border-l border-slate-800 p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
-            <div>
-              <div className="flex items-center justify-between pb-6 border-b border-slate-800">
+          <div className="fixed inset-0 bg-[#040814]/80 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} />
+          <div className="fixed inset-y-0 right-0 max-w-xs w-full glass-panel border-l border-white/10 p-6 flex flex-col justify-between overflow-y-auto">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between pb-4 border-b border-white/10">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center">
-                    <GraduationCap className="w-5 h-5 text-white" />
-                  </div>
-                  <span className="font-bold text-white text-lg">43-MAKTAB</span>
+                  <img src={emblemImage} alt="43-Maktab" className="w-8 h-8 rounded-lg object-cover" />
+                  <span className="font-bold text-white text-base">43-MAKTAB</span>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                  className="p-2 rounded-lg text-slate-400 hover:text-white"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              {/* User status card in mobile drawer */}
-              {user && (
-                <div className="my-4 p-3.5 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
-                      {user.role === 'ADMIN' ? 'A' : 'O'}
-                    </div>
-                    <div>
-                      <div className="text-sm font-bold text-white leading-tight">{user.fullName}</div>
-                      <div className="text-xs text-slate-400">
-                        {user.role === 'ADMIN' ? 'Administrator' : `${studentProfile?.className || ''} o'quvchisi`}
-                      </div>
-                    </div>
-                  </div>
-                  <button
-                    onClick={logout}
-                    className="p-2 text-rose-400 hover:bg-rose-500/10 rounded-lg"
-                    title="Chiqish"
-                  >
-                    <LogOut className="w-4 h-4" />
-                  </button>
-                </div>
+              <button
+                type="button"
+                onClick={() => handleNavClick('dashboard')}
+                className="w-full flex items-center justify-between px-3.5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white text-sm font-bold"
+              >
+                <span className="flex items-center gap-2">
+                  <LayoutDashboard className="w-4 h-4" />
+                  <span>Digital Ecosystem</span>
+                </span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+
+              {!user && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    enterDemoMode();
+                    handleNavClick('dashboard');
+                  }}
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold"
+                >
+                  <span className="flex items-center gap-2">
+                    <Sparkles className="w-4 h-4" />
+                    <span>Demo Rejim (Musobaqa)</span>
+                  </span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
               )}
 
-              {/* Main navigation list */}
-              <div className="mt-4 space-y-1">
-                {user?.role === 'ADMIN' && (
-                  <button
-                    onClick={() => handleNavClick('admin')}
-                    className="w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-amber-300 bg-amber-950/40 border border-amber-600/30 text-sm font-bold"
-                  >
-                    <div className="flex items-center gap-3">
-                      <ShieldCheck className="w-5 h-5 text-amber-400" />
-                      <span>Admin Panelga o'tish</span>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-amber-400" />
-                  </button>
-                )}
-
-                {user?.role === 'STUDENT' && (
-                  <button
-                    onClick={() => handleNavClick('student')}
-                    className="w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-emerald-300 bg-emerald-950/40 border border-emerald-600/30 text-sm font-bold"
-                  >
-                    <div className="flex items-center gap-3">
-                      <GraduationCap className="w-5 h-5 text-emerald-400" />
-                      <span>Mening kabinetim ({studentProfile?.className})</span>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-emerald-400" />
-                  </button>
-                )}
-
+              <div className="space-y-1">
                 {navLinks.map((link) => {
                   const Icon = link.icon;
                   const isActive = currentRoute === link.route;
                   return (
                     <button
                       key={link.route}
+                      type="button"
                       onClick={() => handleNavClick(link.route)}
-                      className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition-colors ${
+                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
                         isActive
-                          ? 'bg-blue-600 text-white font-bold shadow-md'
-                          : link.highlight
-                          ? 'bg-blue-950/40 text-blue-300 border border-blue-500/30 font-bold'
-                          : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                          ? 'bg-blue-600 text-white'
+                          : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
                       }`}
                     >
-                      <div className="flex items-center gap-3">
-                        <Icon className="w-5 h-5" />
+                      <div className="flex items-center gap-2.5">
+                        <Icon className="w-4 h-4 text-cyan-400" />
                         <span>{link.label}</span>
                       </div>
-                      <ChevronRight className="w-4 h-4 opacity-60" />
+                      <ChevronRight className="w-3.5 h-3.5 opacity-60" />
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            <div className="pt-4 pb-2">
+            <div className="pt-4 space-y-3 border-t border-white/10 mt-6">
               <a
                 href={formatTelegramUrl(telegramChannel)}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-between p-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 font-bold text-xs transition-all shadow-sm"
+                className="w-full flex items-center justify-between p-3 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300 font-bold text-xs"
               >
-                <div className="flex items-center gap-2.5">
-                  <TelegramIcon className="w-4 h-4 text-sky-400 shrink-0" />
-                  <span>Telegram: {formatTelegramHandle(telegramChannel)}</span>
-                </div>
-                <ExternalLink className="w-3.5 h-3.5 text-sky-400" />
+                <span className="flex items-center gap-2">
+                  <TelegramIcon className="w-4 h-4" />
+                  <span>{formatTelegramHandle(telegramChannel)}</span>
+                </span>
+                <ExternalLink className="w-3.5 h-3.5" />
               </a>
-            </div>
 
-            <div className="pt-4 border-t border-slate-800">
               {!user ? (
                 <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    openLoginModal();
-                  }}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-lg shadow-blue-600/30"
+                  type="button"
+                  onClick={() => handleNavClick('login')}
+                  className="w-full py-3 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-2"
                 >
                   <LogIn className="w-4 h-4" />
-                  Tizimga kirish
+                  <span>Tizimga kirish</span>
                 </button>
               ) : (
                 <button
+                  type="button"
                   onClick={() => {
                     logout();
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-800 text-rose-400 font-bold text-sm border border-slate-700 hover:bg-slate-700"
+                  className="w-full py-3 rounded-xl bg-rose-500/10 text-rose-300 border border-rose-500/20 font-bold text-xs flex items-center justify-center gap-2"
                 >
                   <LogOut className="w-4 h-4" />
-                  Hisobdan chiqish
+                  <span>Chiqish</span>
                 </button>
               )}
             </div>

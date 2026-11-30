@@ -1,8 +1,49 @@
 import { Router, Request, Response } from 'express';
 import { dbService } from '../db/database.ts';
-import { requireAdmin, AuthenticatedRequest } from '../auth/authMiddleware.ts';
+import { requireAdmin, requireTeacherOrAbove, AuthenticatedRequest } from '../auth/authMiddleware.ts';
 
 const router = Router();
+
+// GET /api/teachers/me/workspace (Teacher Panel dashboard summary)
+router.get('/me/workspace', requireTeacherOrAbove, (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const isLeadership = req.user!.role === 'admin' || req.user!.role === 'super_admin';
+    const assigned = isLeadership
+      ? dbService.getClasses().map((c) => ({
+          id: `cls-map-${c.id}`,
+          teacherId: req.user!.userId,
+          className: c.name,
+          subject: req.user!.fullName,
+          isHomeroom: false,
+          createdAt: new Date().toISOString(),
+        }))
+      : dbService.getTeacherClasses(req.user!.userId);
+
+    const classNames = assigned.map((a) => a.className);
+    const studentsCount = classNames.reduce(
+      (sum, cls) => sum + dbService.getStudents(cls).filter((s) => s.status === 'active').length,
+      0
+    );
+    const today = new Date().toISOString().slice(0, 10);
+    const todayAttendance = dbService.getAttendanceDashboardStats(today, isLeadership ? undefined : classNames);
+    const myReports = dbService.getSmartReports(req.user!.userId);
+
+    res.json({
+      assignedClasses: assigned.map((a) => ({
+        ...a,
+        studentsCount: dbService.getStudents(a.className).filter((s) => s.status === 'active').length,
+      })),
+      studentsCount,
+      todayAttendance,
+      myReportsCount: myReports.length,
+      pendingReportsCount: myReports.filter((r) => r.status === 'Yuborildi' || r.status === "Ko'rib chiqilmoqda").length,
+      upcomingEventsCount: dbService.getEvents().length,
+      libraryCount: dbService.getLibraryResources().length,
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message || 'O‘qituvchi ish maydonini yuklashda xatolik.' });
+  }
+});
 
 // GET /api/teachers
 router.get('/', (req: Request, res: Response) => {

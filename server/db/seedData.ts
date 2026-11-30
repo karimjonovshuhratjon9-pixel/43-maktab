@@ -1,5 +1,12 @@
 import bcrypt from 'bcryptjs';
-import { DatabaseSchema, WeekDay, ScheduleItem, SchoolClass } from './types.ts';
+import {
+  DatabaseSchema,
+  WeekDay,
+  ScheduleItem,
+  SchoolClass,
+  StudentRecord,
+  SystemSettings,
+} from './types.ts';
 import { DEFAULT_SCHEDULE_CONFIG, calculateSchedulePeriods } from '../utils/scheduleCalculator.ts';
 
 export const DAYS: WeekDay[] = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'];
@@ -79,7 +86,8 @@ export async function generateSeedData(): Promise<DatabaseSchema> {
       id: 'usr-admin-1',
       username: adminUsername,
       passwordHash: adminPasswordHash,
-      role: 'ADMIN' as const,
+      role: 'admin' as const,
+      status: 'active' as const,
       fullName: 'Karimjonov Shuhratjon',
       createdAt: new Date().toISOString(),
     },
@@ -146,12 +154,43 @@ export async function generateSeedData(): Promise<DatabaseSchema> {
     },
   ];
 
+  const students = generateInitialStudentsForClasses(INITIAL_CLASSES);
+  const systemSettings: SystemSettings = {
+    attendanceEditWindowHours: 48,
+    allowTeacherReportEditPendingOnly: true,
+    smartAttendanceEnabled: true,
+    academicYear: '2026-2027',
+    currentTerm: 1,
+    updatedAt: new Date().toISOString(),
+    updatedBy: 'system',
+  };
+
   return {
     school,
     leadership,
     users,
     teachers: [], // Empty state: Admin adds real verified teachers
     classes: INITIAL_CLASSES,
+    students,
+    teacherClasses: [],
+    attendanceSessions: [],
+    attendanceRecords: [],
+    auditLogs: [
+      {
+        id: `aud-${Date.now()}`,
+        actorId: 'system',
+        actorUsername: 'system',
+        actorRole: 'system',
+        action: 'SYSTEM_INIT',
+        entityType: 'system',
+        details: '43-maktab Digital Ecosystem RBAC va Smart Attendance bazasi ishga tushirildi',
+        createdAt: new Date().toISOString(),
+      },
+    ],
+    bootstrapState: {
+      isBootstrapped: false,
+    },
+    systemSettings,
     schedules,
     scheduleVersions,
     news: [], // Empty state: Admin adds real news
@@ -169,5 +208,47 @@ export async function generateSeedData(): Promise<DatabaseSchema> {
         timestamp: new Date().toISOString(),
       },
     ],
+    // Digital Ecosystem collections (empty until real users/admins create entries)
+    events: [],
+    eventRegistrations: [],
+    smartReports: [],
+    libraryResources: [],
+    studentVoice: [],
+    digitalReports: [],
+    notifications: [],
+    aiConversations: [],
+    aiUsageStats: { totalQueries: 0 },
   };
+}
+
+const FIRST_NAMES = [
+  'Azizbek', 'Madina', 'Jasurbek', 'Dilnoza', 'Sardorbek', 'Mohinur', 'Bekzod', 'Sevinch',
+  'Shohruh', 'Ziyoda', 'Dostonbek', 'Gulsanam', 'Boburjon', 'Nigina', 'Ulug‘bek', 'Ruxshona',
+];
+
+const LAST_NAMES = [
+  'Karimov', 'Tursunov', 'Ergashev', 'Xolmatov', 'Yuldashev', 'Qodirov', 'Rahimov', 'Ismoilov',
+  'Sultonov', 'Nazarov', 'Mamatqulov', 'Ro‘ziyev', 'Oripov', 'Abdurahmonov', 'Valiyev', 'Sharipov',
+];
+
+export function generateInitialStudentsForClasses(classes: SchoolClass[]): StudentRecord[] {
+  const now = new Date().toISOString();
+  const result: StudentRecord[] = [];
+  classes.forEach((cls, cIdx) => {
+    for (let i = 0; i < 8; i++) {
+      const first = FIRST_NAMES[(cIdx * 3 + i) % FIRST_NAMES.length];
+      const baseLast = LAST_NAMES[(cIdx * 5 + i) % LAST_NAMES.length];
+      const isFemale = i % 2 === 1;
+      const last = isFemale ? `${baseLast}a` : baseLast;
+      result.push({
+        id: `stu-${cls.name.toLowerCase()}-${i + 1}`,
+        fullName: `${last} ${first}`,
+        className: cls.name,
+        studentCode: `43M-${cls.name}-${String(i + 1).padStart(2, '0')}`,
+        status: 'active',
+        createdAt: now,
+      });
+    }
+  });
+  return result;
 }

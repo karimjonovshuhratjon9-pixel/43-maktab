@@ -1,0 +1,323 @@
+import {
+  DigitalReport,
+  EcosystemNotification,
+  LibraryResource,
+  SchoolEvent,
+  SchoolPulseData,
+  SmartReport,
+  StudentVoiceProposal,
+  User,
+} from '../types/index.ts';
+import eventAiImage from '../assets/images/event_ai_hackathon_1796051936963.jpg';
+import campusHeroImage from '../assets/images/campus_hero_43_1796051938055.jpg';
+
+export const DEMO_USER: User = {
+  id: 'demo-user-judge',
+  username: 'hakam_demo',
+  role: 'student',
+  fullName: 'Musobaqa Hakami (Demo)',
+  className: '10A',
+  email: 'demo@43-maktab.uz',
+  bio: '43-Maktab Digital Ecosystem ko‘rgazma demo hisobi (faqat ko‘rish va sinov rejimi, haqiqiy bazaga yozilmaydi).',
+  preferences: {
+    compactSidebar: false,
+    notificationsEnabled: true,
+  },
+  createdAt: '2026-09-01T08:00:00.000Z',
+};
+
+export const DEMO_EVENTS: SchoolEvent[] = [
+  {
+    id: 'demo-evt-1',
+    title: '43-Maktab AI & Python Mini-Hackathon',
+    description:
+      'Yuqori sinf o‘quvchilari o‘rtasida ta’lim muammolariga sun’iy intellekt yordamida tezkor yechim ishlab chiqish bo‘yicha amaliy musobaqa.',
+    eventDate: '2026-12-08',
+    startTime: '14:00',
+    endTime: '17:30',
+    location: 'IT & Informatika laboratoriyasi (204-xona)',
+    category: 'AI',
+    imageUrl: eventAiImage,
+    maxParticipants: 40,
+    participantsCount: 28,
+    isRegistered: false,
+    createdAt: '2026-11-20T10:00:00.000Z',
+  },
+  {
+    id: 'demo-evt-2',
+    title: '“Zakovat” Intellektual Ligasi — Qishki Bosqich',
+    description:
+      '9–11-sinf jamoalari o‘rtasida mantiq, tarix, texnologiya va aniq fanlar bo‘yicha maktab kubogi.',
+    eventDate: '2026-12-12',
+    startTime: '15:00',
+    endTime: '17:00',
+    location: 'Maktab Faollar zali',
+    category: 'Zakovat',
+    imageUrl: campusHeroImage,
+    maxParticipants: 60,
+    participantsCount: 48,
+    isRegistered: true,
+    createdAt: '2026-11-22T09:30:00.000Z',
+  },
+  {
+    id: 'demo-evt-3',
+    title: 'Web Dasturlash va Kiberxavfsizlik Asoslari Seminari',
+    description:
+      'O‘quvchilar uchun TypeScript, xavfsiz autentifikatsiya va zamonaviy web arxitektura bo‘yicha ochiq master-klass.',
+    eventDate: '2026-12-18',
+    startTime: '13:30',
+    endTime: '15:30',
+    location: 'Raqamli kutubxona media hududi',
+    category: 'IT',
+    maxParticipants: 35,
+    participantsCount: 19,
+    isRegistered: false,
+    createdAt: '2026-11-25T11:00:00.000Z',
+  },
+];
+
+export const DEMO_REPORTS: SmartReport[] = [
+  {
+    id: 'demo-rep-1',
+    userId: DEMO_USER.id,
+    authorName: DEMO_USER.fullName,
+    authorUsername: DEMO_USER.username,
+    className: '10A',
+    title: '204-IT xonasida 3-kompyuter tarmoq kabeli uzilgan',
+    description: 'Amaliy dars vaqtida 3-stol kompyuterida lokal tarmoq va internet aloqasi uzilib qolmoqda.',
+    category: 'Internet',
+    location: '2-qavat, 204-xona (IT laboratoriya)',
+    status: 'Jarayonda',
+    adminComment: 'Texnik xodim tomonidan RJ-45 ulagichi almashtirilmoqda.',
+    statusHistory: [
+      { status: 'Yuborildi', changedBy: DEMO_USER.fullName, changedAt: '2026-11-27T09:15:00.000Z' },
+      {
+        status: 'Jarayonda',
+        note: 'Texnik xodim tekshiruvga yuborildi.',
+        changedBy: 'Admin (Demo)',
+        changedAt: '2026-11-27T11:40:00.000Z',
+      },
+    ],
+    createdAt: '2026-11-27T09:15:00.000Z',
+    updatedAt: '2026-11-27T11:40:00.000Z',
+  },
+  {
+    id: 'demo-rep-2',
+    userId: DEMO_USER.id,
+    authorName: DEMO_USER.fullName,
+    authorUsername: DEMO_USER.username,
+    className: '10A',
+    title: '105-xona proyektori HDMI kabeli yangilandi',
+    description: 'Matematika darslarida tasvir xira chiqayotgan edi.',
+    category: 'Texnik qurilmalar',
+    location: '1-qavat, 105-xona',
+    status: 'Hal qilindi',
+    adminComment: 'Yangi 5 metrlik HDMI kabel o‘rnatildi va sinovdan o‘tkazildi.',
+    statusHistory: [
+      { status: 'Yuborildi', changedBy: DEMO_USER.fullName, changedAt: '2026-11-21T08:30:00.000Z' },
+      {
+        status: 'Hal qilindi',
+        note: 'Muammo to‘liq bartaraf etildi.',
+        changedBy: 'Admin (Demo)',
+        changedAt: '2026-11-22T14:10:00.000Z',
+      },
+    ],
+    createdAt: '2026-11-21T08:30:00.000Z',
+    updatedAt: '2026-11-22T14:10:00.000Z',
+  },
+];
+
+export const DEMO_LIBRARY: LibraryResource[] = [
+  {
+    id: 'demo-lib-1',
+    title: 'Python va Sun’iy Intellektga Kirish — O‘quv Qo‘llanma',
+    description: '8–11-sinflar uchun Python asoslari, ma’lumotlar tuzilmasi va AI modellar bilan ishlash bo‘yicha amaliy mashqlar to‘plami.',
+    category: 'AI',
+    resourceType: "Qo'llanma",
+    author: '43-Maktab IT Kafedrasi',
+    previewText:
+      "1-bob: Algoritmik fikrlash va Python sintaksisi.\n2-bob: Ma'lumotlar bilan ishlash va funksiyalar.\n3-bob: Prompt engineering va ta'limda AI yordamchilaridan mas'uliyatli foydalanish.",
+    fileSize: '2.4 MB',
+    downloads: 142,
+    createdAt: '2026-11-18T10:00:00.000Z',
+  },
+  {
+    id: 'demo-lib-2',
+    title: 'Informatika 9-sinf: Web Texnologiyalar (HTML, CSS, JS)',
+    description: 'Responsive sahifalar yaratish, Flexbox/Grid va zamonaviy interfeys tamoyillari bo‘yicha taqdimot va misollar.',
+    category: 'Dasturlash',
+    resourceType: 'Taqdimot',
+    author: 'Karimjonov Shuhratjon',
+    previewText: 'Semantik HTML teglari, CSS Grid tizimi va DOM hodisalari bilan interaktiv komponentlar qurish bo‘yicha 24 ta amaliy topshiriq.',
+    fileSize: '4.1 MB',
+    downloads: 98,
+    createdAt: '2026-11-15T12:00:00.000Z',
+  },
+  {
+    id: 'demo-lib-3',
+    title: 'Olimpiada Masalalari To‘plami: Algoritmlar va Grafika',
+    description: 'Tuman va viloyat informatika olimpiadalariga tayyorlanayotgan o‘quvchilar uchun saralangan masalalar.',
+    category: 'Informatika',
+    resourceType: 'Maqola',
+    author: 'Aniq fanlar uslubiy birlashmasi',
+    previewText: 'Dinamik dasturlash, graf algoritmlari (BFS/DFS) va vaqt murakkabligini baholash bo‘yicha batafsil yechimlar.',
+    fileSize: '1.8 MB',
+    downloads: 76,
+    createdAt: '2026-11-10T09:00:00.000Z',
+  },
+];
+
+export const DEMO_VOICE: StudentVoiceProposal[] = [
+  {
+    id: 'demo-voice-1',
+    userId: 'other-student',
+    authorName: 'Azizbek Rasulov',
+    className: '10A',
+    title: 'Haftada 2 marta darsdan keyin Coding Club ochish',
+    description: 'IT xonasida yuqori sinf o‘quvchilari kichik sinflarga Scratch va Python asoslarini o‘rgatadigan mentorlik klubini tashkil etish.',
+    category: 'IT',
+    status: 'Qabul qilindi',
+    adminResponse: 'Taklif ma’qullandi! Seshanba va Payshanba kunlari 15:00 da 204-xona ajratildi.',
+    votesCount: 34,
+    hasVoted: true,
+    createdAt: '2026-11-12T10:00:00.000Z',
+    updatedAt: '2026-11-14T15:00:00.000Z',
+  },
+  {
+    id: 'demo-voice-2',
+    userId: 'other-student-2',
+    authorName: 'Madina Karimova',
+    className: '9B',
+    title: 'Kutubxonada ovozsiz o‘qish va guruh ishlari zonasi',
+    description: 'Kutubxonaning bir qismini individual tayyorgarlik va raqamli testlar yechish uchun sokin hududga aylantirish.',
+    category: 'Maktab infratuzilmasi',
+    status: "Ko'rib chiqilmoqda",
+    votesCount: 21,
+    hasVoted: false,
+    createdAt: '2026-11-24T11:20:00.000Z',
+    updatedAt: '2026-11-24T11:20:00.000Z',
+  },
+];
+
+export const DEMO_DIGITAL_REPORTS: DigitalReport[] = [
+  {
+    id: 'demo-dr-1',
+    title: '2026-yil Kuzgi Semestr — IT va Raqamli Transformatsiya Hisoboti',
+    reportType: 'IT faoliyati',
+    periodType: 'Choraklik',
+    periodLabel: '2026-yil IV chorak',
+    summary:
+      '43-maktabda raqamli dars jadvali, Smart School Report va Digital Library tizimlari ishga tushirilib, o‘quvchilar va o‘qituvchilar uchun yagona ekotizim shakllantirildi.',
+    activities: [
+      '23 ta sinf uchun yagona elektron dars jadvali joriy etildi',
+      '43 AI Assistant moduli server-side xavfsiz arxitektura bilan integratsiya qilindi',
+      'O‘quvchilar o‘rtasida 2 ta ichki IT va Zakovat tadbiri o‘tkazildi',
+    ],
+    achievements: [
+      'Texnik murojaatlarni ko‘rib chiqish muddati 48 soatdan 12 soatga qisqartirildi',
+      'Digital Library resurslaridan foydalanish faolligi oshdi',
+    ],
+    challenges: [
+      'Ayrim sinf xonalarida Wi-Fi qamrovini kengaytirish talab etiladi',
+    ],
+    nextSteps: [
+      'Har bir sinf sardori uchun Smart School Report bo‘yicha qisqa trening o‘tkazish',
+      'Qishki IT Hackathon g‘oliblarini taqdirlash',
+    ],
+    status: 'published',
+    authorName: "Boymatov To'lqinjon (Direktor o'rinbosari)",
+    createdAt: '2026-11-26T12:00:00.000Z',
+    updatedAt: '2026-11-26T12:00:00.000Z',
+  },
+];
+
+export const DEMO_NOTIFICATIONS: EcosystemNotification[] = [
+  {
+    id: 'demo-ntf-1',
+    type: 'event',
+    title: 'Yangi musobaqa: AI & Python Mini-Hackathon',
+    message: '8-dekabr kuni 204-xonada bo‘lib o‘tadigan tadbirga ro‘yxatdan o‘tish ochildi.',
+    linkModule: 'events',
+    isRead: false,
+    createdAt: '2026-11-28T09:00:00.000Z',
+  },
+  {
+    id: 'demo-ntf-2',
+    type: 'report',
+    title: 'Smart Report holati yangilandi',
+    message: '105-xona proyektori bo‘yicha murojaatingiz "Hal qilindi" deb belgilandi.',
+    linkModule: 'reports',
+    isRead: false,
+    createdAt: '2026-11-27T14:20:00.000Z',
+  },
+  {
+    id: 'demo-ntf-3',
+    type: 'voice',
+    title: 'Taklifingizga rasmiy javob berildi',
+    message: 'Coding Club tashabbusi maktab ma’muriyati tomonidan qabul qilindi.',
+    linkModule: 'voice',
+    isRead: true,
+    createdAt: '2026-11-25T16:10:00.000Z',
+  },
+];
+
+export const DEMO_PULSE: SchoolPulseData = {
+  overview: {
+    totalClasses: 23,
+    totalScheduleLessons: 410,
+    totalTeachers: 18,
+    totalNews: 6,
+    totalAnnouncements: 4,
+    totalEvents: DEMO_EVENTS.length,
+    totalEventRegistrations: 95,
+    totalReports: DEMO_REPORTS.length,
+    resolvedReports: 1,
+    totalLibraryResources: DEMO_LIBRARY.length,
+    totalLibraryDownloads: 316,
+    totalStudentVoice: DEMO_VOICE.length,
+    totalDigitalReports: DEMO_DIGITAL_REPORTS.length,
+    totalAiQueries: 48,
+    lastAiQueryAt: '2026-11-28T10:15:00.000Z',
+  },
+  reportStatusCounts: {
+    Yuborildi: 1,
+    "Ko'rib chiqilmoqda": 1,
+    Jarayonda: 2,
+    'Hal qilindi': 6,
+    'Rad etildi': 0,
+  },
+  reportCategoryCounts: {
+    IT: 4,
+    Internet: 2,
+    'Texnik qurilmalar': 3,
+    'Maktab infratuzilmasi': 1,
+  },
+  libraryCategoryCounts: {
+    AI: 4,
+    Dasturlash: 5,
+    Informatika: 3,
+    Fanlar: 2,
+  },
+  voiceStatusCounts: {
+    Yangi: 2,
+    "Ko'rib chiqilmoqda": 2,
+    'Qabul qilindi': 3,
+    Yakunlandi: 2,
+  },
+  eventCategoryCounts: {
+    AI: 2,
+    IT: 3,
+    Zakovat: 2,
+    "Ta'lim": 1,
+  },
+  recentEvents: DEMO_EVENTS,
+  recentLibrary: DEMO_LIBRARY,
+  recentVoice: DEMO_VOICE.map((v) => ({
+    id: v.id,
+    title: v.title,
+    category: v.category,
+    status: v.status,
+    votesCount: v.votesCount,
+    createdAt: v.createdAt,
+  })),
+};
