@@ -3,7 +3,7 @@ import { FileBarChart2, Plus, Edit2, Trash2, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { DigitalReport, DigitalReportPeriod, DigitalReportStatus, DigitalReportType } from '../../types/index.ts';
 
-const TYPES: DigitalReportType[] = ['IT faoliyati', 'AI faoliyati', 'Tadbirlar', 'Digital initiatives'];
+const TYPES: DigitalReportType[] = ["Ta'lim faoliyati", 'Maktab hayoti', 'Tadbirlar', 'Digital initiatives'];
 const PERIODS: DigitalReportPeriod[] = ['Oylik', 'Choraklik'];
 const STATUSES: DigitalReportStatus[] = ['published', 'draft', 'archived'];
 
@@ -16,7 +16,7 @@ export const AdminDigitalReports: React.FC = () => {
 
   const [form, setForm] = useState({
     title: '',
-    reportType: 'IT faoliyati' as DigitalReportType,
+    reportType: "Ta'lim faoliyati" as DigitalReportType,
     periodType: 'Oylik' as DigitalReportPeriod,
     periodLabel: '2026-yil dekabr',
     summary: '',
@@ -45,7 +45,7 @@ export const AdminDigitalReports: React.FC = () => {
     setEditing(null);
     setForm({
       title: '',
-      reportType: 'IT faoliyati',
+      reportType: "Ta'lim faoliyati",
       periodType: 'Oylik',
       periodLabel: '2026-yil dekabr',
       summary: '',

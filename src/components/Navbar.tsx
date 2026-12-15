@@ -22,7 +22,6 @@ import {
   BookOpenCheck,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
-import { useDemo } from '../context/DemoContext.tsx';
 import { TelegramIcon } from './TelegramIcon.tsx';
 import { formatTelegramUrl, formatTelegramHandle } from '../utils/telegram.ts';
 import emblemImage from '../assets/images/school_emblem_43_1796051938292.jpg';
@@ -36,7 +35,6 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLoginModal, telegramChannel }) => {
   const { user, isSuperAdmin, isAdmin, isTeacher, isStudent, studentProfile, logout } = useAuth();
-  const { enterDemoMode } = useDemo();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const primaryNavLinks = [
@@ -93,29 +91,29 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
     <>
       <header className="sticky top-0 z-40 glass-panel border-b border-white/10 text-white w-full">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 gap-3">
+          <div className="flex items-center justify-between h-20 gap-2 xl:gap-4">
             {/* Logo */}
             <div
               onClick={() => handleNavClick('home')}
-              className="flex items-center gap-3 cursor-pointer group select-none shrink-0"
+              className="flex items-center gap-2.5 cursor-pointer group select-none shrink-0"
             >
               <img
                 src={emblemImage}
                 alt="43-Maktab"
-                className="w-10 h-10 rounded-xl object-cover border border-white/15 shadow-lg shadow-blue-900/30 group-hover:scale-105 transition-transform"
+                className="w-9 h-9 xl:w-10 xl:h-10 rounded-xl object-cover border border-white/15 shadow-lg shadow-blue-900/30 group-hover:scale-105 transition-transform"
               />
               <div className="flex flex-col">
-                <span className="font-extrabold text-base sm:text-lg tracking-tight text-white whitespace-nowrap">
+                <span className="font-extrabold text-sm xl:text-base tracking-tight text-white whitespace-nowrap">
                   43-MAKTAB
                 </span>
-                <span className="text-[11px] font-mono text-cyan-400 hidden sm:inline whitespace-nowrap">
+                <span className="text-[10px] font-mono text-cyan-400 hidden xl:inline whitespace-nowrap">
                   DIGITAL ECOSYSTEM
                 </span>
               </div>
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0">
               {primaryNavLinks.map((link) => {
                 const isActive = currentRoute === link.route;
                 return (
@@ -123,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
                     key={link.route}
                     type="button"
                     onClick={() => handleNavClick(link.route)}
-                    className={`px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all whitespace-nowrap ${
+                    className={`px-2 xl:px-2.5 2xl:px-3 py-2 rounded-xl text-xs 2xl:text-sm font-semibold transition-all whitespace-nowrap ${
                       isActive
                         ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25'
                         : link.highlight
@@ -141,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
                 <button
                   type="button"
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className={`px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap ${
+                  className={`px-2 xl:px-2.5 2xl:px-3 py-2 rounded-xl text-xs 2xl:text-sm font-semibold transition-all flex items-center gap-1 whitespace-nowrap ${
                     isSecondaryActive
                       ? 'bg-blue-600 text-white'
                       : dropdownOpen
@@ -154,7 +152,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
                 </button>
 
                 {dropdownOpen && (
-                  <div className="absolute left-0 mt-2 w-56 rounded-2xl glass-panel border border-white/15 shadow-2xl py-1.5 z-50">
+                  <div className="absolute right-0 xl:left-0 xl:right-auto mt-2 w-56 rounded-2xl glass-panel border border-white/15 shadow-2xl py-1.5 z-50">
                     {secondaryNavLinks.map((link) => {
                       const Icon = link.icon;
                       const isActive = currentRoute === link.route;
@@ -180,59 +178,59 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
             </nav>
 
             {/* Right Controls */}
-            <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <div className="hidden lg:flex items-center gap-1.5 xl:gap-2 shrink-0">
               <a
                 href={formatTelegramUrl(telegramChannel)}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Rasmiy Telegram kanalga ulanish"
+                title={`Rasmiy Telegram: ${formatTelegramHandle(telegramChannel)}`}
                 className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/25 text-xs font-semibold transition-all whitespace-nowrap shrink-0"
               >
                 <TelegramIcon className="w-4 h-4 text-sky-400 shrink-0" />
-                <span className="hidden xl:inline">{formatTelegramHandle(telegramChannel)}</span>
+                <span className="hidden 2xl:inline">{formatTelegramHandle(telegramChannel)}</span>
               </a>
 
               <button
                 type="button"
                 onClick={() => handleNavClick('dashboard')}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-cyan-300 whitespace-nowrap shrink-0 transition-colors"
+                className="flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-cyan-300 whitespace-nowrap shrink-0 transition-colors"
               >
-                <LayoutDashboard className="w-3.5 h-3.5" />
+                <LayoutDashboard className="w-3.5 h-3.5 shrink-0" />
                 <span>Ekotizim</span>
               </button>
 
               {user ? (
-                <div className="flex items-center gap-2 shrink-0">
-                  {isSuperAdmin && (
+                <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
+                  {isSuperAdmin ? (
                     <button
                       type="button"
                       onClick={() => handleNavClick('super-admin')}
-                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 border border-amber-500/35 hover:from-amber-500/30 hover:to-orange-500/30 whitespace-nowrap"
+                      className="flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 border border-amber-500/35 hover:from-amber-500/30 hover:to-orange-500/30 whitespace-nowrap"
                     >
-                      <Crown className="w-4 h-4" />
+                      <Crown className="w-4 h-4 shrink-0" />
                       <span>Super Admin</span>
                     </button>
-                  )}
-
-                  {isAdmin && (
+                  ) : isAdmin ? (
                     <button
                       type="button"
                       onClick={() => handleNavClick('admin')}
-                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 whitespace-nowrap"
+                      className="flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 whitespace-nowrap"
                     >
-                      <ShieldCheck className="w-4 h-4" />
+                      <ShieldCheck className="w-4 h-4 shrink-0" />
                       <span>Admin</span>
                     </button>
-                  )}
+                  ) : null}
 
                   {isTeacher && (
                     <button
                       type="button"
                       onClick={() => handleNavClick('teacher')}
-                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-violet-500/15 text-violet-300 border border-violet-500/30 hover:bg-violet-500/25 whitespace-nowrap"
+                      className="flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-xs font-bold bg-violet-500/15 text-violet-300 border border-violet-500/30 hover:bg-violet-500/25 whitespace-nowrap"
                     >
-                      <BookOpenCheck className="w-4 h-4" />
-                      <span>O‘qituvchi Paneli</span>
+                      <BookOpenCheck className="w-4 h-4 shrink-0" />
+                      <span>
+                        O‘qituvchi<span className="hidden xl:inline"> Paneli</span>
+                      </span>
                     </button>
                   )}
 
@@ -240,9 +238,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
                     <button
                       type="button"
                       onClick={() => handleNavClick('dashboard')}
-                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap"
+                      className="flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap"
                     >
-                      <BookOpenCheck className="w-4 h-4" />
+                      <BookOpenCheck className="w-4 h-4 shrink-0" />
                       <span>{user.className || studentProfile?.className || 'Kabinet'}</span>
                     </button>
                   )}
@@ -251,7 +249,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
                     type="button"
                     onClick={() => logout()}
                     title="Chiqish"
-                    className="p-2 text-slate-400 hover:text-rose-400 hover:bg-white/[0.06] rounded-xl border border-white/10"
+                    aria-label="Chiqish"
+                    className="p-2 text-slate-400 hover:text-rose-400 hover:bg-white/[0.06] rounded-xl border border-white/10 shrink-0"
                   >
                     <LogOut className="w-4 h-4" />
                   </button>
@@ -260,9 +259,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
                 <button
                   type="button"
                   onClick={() => navigate('login')}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs xl:text-sm font-bold bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white shadow-lg shadow-blue-900/30 whitespace-nowrap shrink-0 transition-all"
+                  className="flex items-center gap-1.5 px-3.5 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white shadow-lg shadow-blue-900/30 whitespace-nowrap shrink-0 transition-all"
                 >
-                  <LogIn className="w-4 h-4" />
+                  <LogIn className="w-4 h-4 shrink-0" />
                   <span>Kirish</span>
                 </button>
               )}
@@ -325,18 +324,41 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, openLogi
                 <ChevronRight className="w-4 h-4" />
               </button>
 
-              {!user && (
+              {isSuperAdmin && (
                 <button
                   type="button"
-                  onClick={() => {
-                    enterDemoMode();
-                    handleNavClick('dashboard');
-                  }}
-                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold"
+                  onClick={() => handleNavClick('super-admin')}
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold"
                 >
                   <span className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4" />
-                    <span>Demo Rejim (Musobaqa)</span>
+                    <Crown className="w-4 h-4" />
+                    <span>Super Admin Panel</span>
+                  </span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              )}
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => handleNavClick('admin')}
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-bold"
+                >
+                  <span className="flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>Admin Panel</span>
+                  </span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              )}
+              {isTeacher && (
+                <button
+                  type="button"
+                  onClick={() => handleNavClick('teacher')}
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-bold"
+                >
+                  <span className="flex items-center gap-2">
+                    <BookOpenCheck className="w-4 h-4" />
+                    <span>O‘qituvchi Paneli</span>
                   </span>
                   <ChevronRight className="w-4 h-4" />
                 </button>

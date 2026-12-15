@@ -8,7 +8,6 @@ interface AuthContextType {
   token: string | null;
   isLoading: boolean;
   login: (username: string, password: string, role?: string, rememberMe?: boolean) => Promise<User>;
-  register: (payload: { username: string; password: string; fullName: string; className?: string; email?: string }) => Promise<User>;
   bootstrapSuperAdmin: (payload: {
     username: string;
     password: string;
@@ -148,35 +147,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return normalized;
   };
 
-  const register = async (payload: {
-    username: string;
-    password: string;
-    fullName: string;
-    className?: string;
-    email?: string;
-  }): Promise<User> => {
-    const res = await fetch('/api/auth/register', {
-      method: 'POST',
-      credentials: 'include',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Requested-With': 'XMLHttpRequest',
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.error || "Ro'yxatdan o'tishda xatolik yuz berdi");
-    }
-
-    const normalized = normalizeUserObject(data.user)!;
-    setToken(data.token || null);
-    setUser(normalized);
-    setStudentProfile(null);
-    return normalized;
-  };
-
   const bootstrapSuperAdmin = async (payload: {
     username: string;
     password: string;
@@ -258,7 +228,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         token,
         isLoading,
         login,
-        register,
         bootstrapSuperAdmin,
         updateProfile,
         refreshUser,

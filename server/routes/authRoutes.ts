@@ -117,26 +117,10 @@ router.post('/login', authLimiter, async (req: Request, res: Response) => {
   }
 });
 
-router.post('/register', authLimiter, async (req: Request, res: Response) => {
-  try {
-    const { username, password, fullName, className, email } = req.body || {};
-    if (!username || !password || !fullName) {
-      return res.status(400).json({ error: 'Login, ism-familiya va parol kiritilishi shart.' });
-    }
-
-    const result = await AuthService.registerStudent({
-      username: String(username),
-      password: String(password),
-      fullName: String(fullName),
-      className: className ? String(className) : undefined,
-      email: email ? String(email) : undefined,
-    });
-
-    setSessionCookie(req, res, result.token, true);
-    res.status(201).json(result);
-  } catch (err: any) {
-    res.status(400).json({ error: err.message || 'Ro‘yxatdan o‘tishda xatolik.' });
-  }
+router.post('/register', authLimiter, (_req: Request, res: Response) => {
+  return res.status(403).json({
+    error: 'O‘quvchilarni ro‘yxatdan o‘tkazish faqat maktab administratori tomonidan amalga oshiriladi.',
+  });
 });
 
 router.post('/logout', (req: Request, res: Response) => {

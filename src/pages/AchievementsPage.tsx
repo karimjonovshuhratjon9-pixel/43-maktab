@@ -120,9 +120,9 @@ export const AchievementsPage: React.FC = () => {
       )}
 
       {selectedItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="fixed inset-0 bg-[#040814]/80 backdrop-blur-md" onClick={() => setSelectedItem(null)} />
-          <div className="relative max-w-lg w-full glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl z-10 space-y-4">
+          <div className="relative max-w-lg w-full max-h-[90vh] overflow-y-auto my-auto glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl z-10 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <span className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Trophy className="w-4 h-4" />

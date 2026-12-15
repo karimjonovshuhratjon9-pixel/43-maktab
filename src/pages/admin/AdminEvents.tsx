@@ -3,7 +3,7 @@ import { CalendarDays, Plus, Edit2, Trash2, X, Users } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { SchoolEvent } from '../../types/index.ts';
 
-const EVENT_CATEGORIES = ['IT', 'AI', 'Zakovat', "Ta'lim", 'Sport', 'Maktab tadbirlari', 'Boshqa'];
+const EVENT_CATEGORIES = ["Ta'lim", 'Zakovat', 'Sport', 'Maktab tadbirlari', 'Boshqa'];
 
 export const AdminEvents: React.FC = () => {
   const { authFetch } = useAuth();
@@ -20,7 +20,7 @@ export const AdminEvents: React.FC = () => {
     startTime: '14:00',
     endTime: '16:00',
     location: 'Maktab faollar zali',
-    category: 'IT',
+    category: "Ta'lim",
     maxParticipants: '',
     imageUrl: '',
   });
@@ -49,7 +49,7 @@ export const AdminEvents: React.FC = () => {
       startTime: '14:00',
       endTime: '16:00',
       location: 'Maktab faollar zali',
-      category: 'IT',
+      category: "Ta'lim",
       maxParticipants: '',
       imageUrl: '',
     });
@@ -114,7 +114,7 @@ export const AdminEvents: React.FC = () => {
             <span>Event Center Boshqaruvi</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            IT, AI, Zakovat va maktab tadbirlarini boshqarish hamda ishtirokchilarni ko‘rish
+            Fan olimpiadalari, Zakovat, sport va maktab tadbirlarini boshqarish hamda ishtirokchilarni ko‘rish
           </p>
         </div>
 
@@ -209,7 +209,7 @@ export const AdminEvents: React.FC = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block text-slate-300 font-semibold mb-1">Sana *</label>
                   <input
@@ -240,7 +240,7 @@ export const AdminEvents: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block text-slate-300 font-semibold mb-1">Manzil</label>
                   <input
@@ -295,9 +295,9 @@ export const AdminEvents: React.FC = () => {
       )}
 
       {participantsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="fixed inset-0 bg-[#040814]/80 backdrop-blur-md" onClick={() => setParticipantsModal(null)} />
-          <div className="relative max-w-md w-full glass-panel rounded-3xl p-6 z-10 space-y-4 text-xs">
+          <div className="relative max-w-md w-full glass-panel rounded-3xl p-6 z-10 space-y-4 my-auto text-xs">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <h3 className="font-bold text-white truncate">{participantsModal.title} — Ishtirokchilar</h3>
               <button type="button" onClick={() => setParticipantsModal(null)} className="text-slate-400 hover:text-white">

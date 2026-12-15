@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Megaphone, Plus, ThumbsUp, MessageSquare, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
-import { useDemo } from '../../context/DemoContext.tsx';
 import { StudentVoiceProposal, VoiceCategory, VoiceStatus } from '../../types/index.ts';
 
 const CATEGORIES: VoiceCategory[] = ['IT', "Ta'lim", 'Maktab infratuzilmasi', 'Tadbirlar', 'Innovatsiya', 'Boshqa'];
@@ -16,7 +15,6 @@ const STATUSES: VoiceStatus[] = [
 
 export const StudentVoicePage: React.FC<{ openLoginModal: () => void }> = ({ openLoginModal }) => {
   const { isAuthenticated, isAdmin, authFetch } = useAuth();
-  const { isDemoMode, demoVoice, addDemoVoice, toggleDemoVoiceVote } = useDemo();
 
   const [proposals, setProposals] = useState<StudentVoiceProposal[]>([]);
   const [loading, setLoading] = useState(true);
@@ -35,11 +33,6 @@ export const StudentVoicePage: React.FC<{ openLoginModal: () => void }> = ({ ope
   const [adminStatus, setAdminStatus] = useState<VoiceStatus>("Ko'rib chiqilmoqda");
 
   const loadVoice = () => {
-    if (isDemoMode) {
-      setProposals(demoVoice);
-      setLoading(false);
-      return;
-    }
     setLoading(true);
     authFetch(`/api/voice?sort=${sortBy}`)
       .then((r) => (r.ok ? r.json() : []))
@@ -52,19 +45,11 @@ export const StudentVoicePage: React.FC<{ openLoginModal: () => void }> = ({ ope
 
   useEffect(() => {
     loadVoice();
-  }, [isDemoMode, isAuthenticated, sortBy, demoVoice]);
+  }, [isAuthenticated, sortBy]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-
-    if (isDemoMode) {
-      addDemoVoice({ title, category, description });
-      setShowForm(false);
-      setTitle('');
-      setDescription('');
-      return;
-    }
 
     if (!isAuthenticated) {
       openLoginModal();
@@ -92,10 +77,6 @@ export const StudentVoicePage: React.FC<{ openLoginModal: () => void }> = ({ ope
   };
 
   const handleVote = async (id: string) => {
-    if (isDemoMode) {
-      toggleDemoVoiceVote(id);
-      return;
-    }
     if (!isAuthenticated) {
       openLoginModal();
       return;
@@ -110,7 +91,7 @@ export const StudentVoicePage: React.FC<{ openLoginModal: () => void }> = ({ ope
 
   const handleAdminModerate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selected || !isAdmin || isDemoMode) return;
+    if (!selected || !isAdmin) return;
     const res = await authFetch(`/api/voice/${selected.id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -150,7 +131,7 @@ export const StudentVoicePage: React.FC<{ openLoginModal: () => void }> = ({ ope
         <button
           type="button"
           onClick={() => {
-            if (!isAuthenticated && !isDemoMode) {
+            if (!isAuthenticated) {
               openLoginModal();
               return;
             }
@@ -354,7 +335,7 @@ export const StudentVoicePage: React.FC<{ openLoginModal: () => void }> = ({ ope
               </div>
             )}
 
-            {isAdmin && !isDemoMode && (
+            {isAdmin && (
               <form onSubmit={handleAdminModerate} className="pt-3 border-t border-white/10 space-y-3">
                 <div className="font-bold text-amber-300">Admin moderatsiyasi</div>
                 <select

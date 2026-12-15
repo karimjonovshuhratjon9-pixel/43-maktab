@@ -7,10 +7,9 @@ interface LoginModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSuccess: (role: UserRole, targetClass?: string) => void;
-  onDemoEnter?: () => void;
 }
 
-export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onSuccess, onDemoEnter }) => {
+export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onSuccess }) => {
   if (!isOpen) return null;
 
   return (
@@ -27,7 +26,6 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onSucce
         </button>
         <AuthCard
           onSuccess={onSuccess}
-          onDemoEnter={() => onDemoEnter?.()}
           onClose={onClose}
         />
       </div>

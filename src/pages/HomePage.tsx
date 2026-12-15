@@ -34,7 +34,6 @@ import { Announcement, NewsArticle, GalleryItem, Achievement, SchoolVideo } from
 import { InstagramEmbed } from '../components/InstagramEmbed.tsx';
 import { TelegramIcon } from '../components/TelegramIcon.tsx';
 import { formatTelegramUrl, formatTelegramHandle } from '../utils/telegram.ts';
-import { useDemo } from '../context/DemoContext.tsx';
 import campusHeroImg from '../assets/images/campus_hero_43_1796051938055.jpg';
 import emblemImg from '../assets/images/school_emblem_43_1796051938292.jpg';
 
@@ -70,7 +69,7 @@ const ECOSYSTEM_MODULES = [
   {
     route: 'ai',
     title: '43 AI Assistant',
-    desc: 'O‘quvchilar va ustozlar uchun o‘zbek tilidagi aqlli ta’lim va IT yordamchisi.',
+    desc: 'O‘quvchilar va ustozlar uchun barcha maktab fanlari bo‘yicha o‘zbek tilidagi aqlli ta’lim yordamchisi.',
     icon: Bot,
     accent: 'text-violet-400 bg-violet-500/15 border-violet-500/25',
   },
@@ -84,14 +83,14 @@ const ECOSYSTEM_MODULES = [
   {
     route: 'events',
     title: 'Event Center',
-    desc: 'IT xakatonlar, olimpiadalar va maktab tadbirlariga onlayn ro‘yxatdan o‘tish.',
+    desc: 'Fan olimpiadalari, Zakovat bellashuvlari, sport va maktab tadbirlariga onlayn ro‘yxatdan o‘tish.',
     icon: CalendarDays,
     accent: 'text-blue-400 bg-blue-500/15 border-blue-500/25',
   },
   {
     route: 'library',
     title: 'Digital Library',
-    desc: 'IT, dasturlash, AI va fanlar bo‘yicha tasdiqlangan elektron qo‘llanmalar bazasi.',
+    desc: 'Barcha umumta’lim fanlari, darsliklar va badiiy adabiyotlar bo‘yicha elektron qo‘llanmalar bazasi.',
     icon: BookOpen,
     accent: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/25',
   },
@@ -119,7 +118,6 @@ const ECOSYSTEM_MODULES = [
 ];
 
 export const HomePage: React.FC<HomePageProps> = ({ navigate, openLoginModal }) => {
-  const { enterDemoMode } = useDemo();
   const [schoolData, setSchoolData] = useState<SchoolData | null>(null);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [news, setNews] = useState<NewsArticle[]>([]);
@@ -174,11 +172,6 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, openLoginModal }) 
       .catch((err) => console.error(err));
   }, []);
 
-  const handleOpenDemo = () => {
-    enterDemoMode();
-    navigate('dashboard');
-  };
-
   return (
     <div className="space-y-16 pb-20">
       {/* 1. HERO SECTION */}
@@ -215,11 +208,11 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, openLoginModal }) 
                 </button>
                 <button
                   type="button"
-                  onClick={handleOpenDemo}
+                  onClick={() => navigate('ai')}
                   className="px-5 py-3.5 rounded-xl font-bold text-sm bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/30 transition-all flex items-center gap-2"
                 >
-                  <Sparkles className="w-4 h-4" />
-                  <span>Demo rejimda ko‘rish</span>
+                  <Bot className="w-4 h-4" />
+                  <span>43 AI Assistant</span>
                 </button>
                 <button
                   type="button"
@@ -241,18 +234,18 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, openLoginModal }) 
               </div>
 
               {/* Verified School Facts */}
-              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-6 border-t border-white/10">
                 <div>
-                  <div className="text-xl sm:text-2xl font-extrabold text-white tabular-nums">23 ta</div>
-                  <div className="text-xs text-slate-400 font-medium">Sinflar (1A – 11A)</div>
+                  <div className="text-lg sm:text-2xl font-extrabold text-white tabular-nums">23 ta</div>
+                  <div className="text-[11px] sm:text-xs text-slate-400 font-medium">Sinflar (1A – 11A)</div>
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-extrabold text-cyan-400 tabular-nums">6 kun</div>
-                  <div className="text-xs text-slate-400 font-medium">Haftalik ta’lim tartibi</div>
+                  <div className="text-lg sm:text-2xl font-extrabold text-cyan-400 tabular-nums">6 kun</div>
+                  <div className="text-[11px] sm:text-xs text-slate-400 font-medium">Haftalik ta’lim tartibi</div>
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-extrabold text-emerald-400 font-mono tabular-nums">08:00</div>
-                  <div className="text-xs text-slate-400 font-medium">1-dars boshlanish vaqti</div>
+                  <div className="text-lg sm:text-2xl font-extrabold text-emerald-400 font-mono tabular-nums">08:00</div>
+                  <div className="text-[11px] sm:text-xs text-slate-400 font-medium">1-dars boshlanish vaqti</div>
                 </div>
               </div>
             </div>
@@ -367,16 +360,16 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, openLoginModal }) 
               Digital Ecosystem modullari
             </h2>
             <p className="text-sm text-slate-400 mt-1">
-              Maktabning IT, AI, tahlil va o‘quv xizmatlarini birlashtiruvchi interaktiv bo‘limlar
+              Maktabning o‘quv jarayoni, tahlil, kutubxona va raqamli xizmatlarini birlashtiruvchi interaktiv bo‘limlar
             </p>
           </div>
           <button
             type="button"
-            onClick={handleOpenDemo}
+            onClick={() => navigate('dashboard')}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/25 text-cyan-300 text-xs font-bold transition-all self-start sm:self-auto"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Demo rejimda sinab ko‘rish</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+            <span>Ekotizimni ochish</span>
           </button>
         </div>
 
@@ -441,7 +434,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, openLoginModal }) 
 
       {/* 3. RASMIY E'LONLAR SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1 flex items-center gap-1">
               <Bell className="w-3.5 h-3.5" />
@@ -492,7 +485,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, openLoginModal }) 
 
       {/* 4. YANGILIKLAR SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-blue-400 mb-1 flex items-center gap-1">
               <BookOpen className="w-3.5 h-3.5" />
@@ -562,7 +555,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, openLoginModal }) 
 
       {/* 5. MAKTABIMIZ FAXRLARI */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1 flex items-center gap-1">
               <Trophy className="w-3.5 h-3.5" />
@@ -640,7 +633,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, openLoginModal }) 
 
       {/* 6. MAKTABIMIZ VIDEOLARI */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-violet-400 mb-1 flex items-center gap-1">
               <Film className="w-3.5 h-3.5" />
@@ -745,7 +738,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, openLoginModal }) 
 
       {/* 7. GALEREYA SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-blue-400 mb-1 flex items-center gap-1">
               <ImageIcon className="w-3.5 h-3.5" />
@@ -1009,9 +1002,9 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, openLoginModal }) 
 
       {/* Achievement Lightbox */}
       {selectedAchievement && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="fixed inset-0 bg-[#040814]/80 backdrop-blur-md" onClick={() => setSelectedAchievement(null)} />
-          <div className="relative max-w-lg w-full glass-panel rounded-3xl p-6 sm:p-8 text-white z-10 shadow-2xl space-y-4">
+          <div className="relative max-w-lg w-full glass-panel rounded-3xl p-6 sm:p-8 text-white z-10 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto my-auto">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div className="flex items-center gap-2">
                 <Trophy className="w-4 h-4 text-amber-400" />
@@ -1066,9 +1059,9 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, openLoginModal }) 
 
       {/* Video Modal */}
       {selectedVideo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="fixed inset-0 bg-[#040814]/85 backdrop-blur-md" onClick={() => setSelectedVideo(null)} />
-          <div className="relative max-w-3xl w-full glass-panel rounded-3xl p-6 text-white z-10 shadow-2xl space-y-4">
+          <div className="relative max-w-3xl w-full glass-panel rounded-3xl p-6 text-white z-10 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto my-auto">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <span
                 className={`px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider ${

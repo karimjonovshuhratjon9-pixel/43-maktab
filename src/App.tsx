@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext.tsx';
-import { DemoProvider, useDemo } from './context/DemoContext.tsx';
 import { Navbar } from './components/Navbar.tsx';
 import { Footer } from './components/Footer.tsx';
 import { LoginModal } from './components/LoginModal.tsx';
@@ -77,7 +76,6 @@ import { UserRole, SchoolInfo } from './types/index.ts';
 const ECOSYSTEM_ROUTES = new Set([
   'dashboard',
   'ecosystem',
-  'demo',
   'pulse',
   'ai',
   'reports',
@@ -99,7 +97,6 @@ function normalizeAppRole(raw?: string): UserRole {
 
 function AppContent() {
   const { user, isSuperAdmin, isAdmin, isTeacher } = useAuth();
-  const { enterDemoMode, exitDemoMode } = useDemo();
   const [currentRoute, setCurrentRoute] = useState<string>(() => {
     const path = window.location.pathname.replace(/^\//, '');
     return path || 'home';
@@ -132,12 +129,6 @@ function AppContent() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  useEffect(() => {
-    if (routePath === 'demo') {
-      enterDemoMode();
-    }
-  }, [routePath, enterDemoMode]);
-
   const navigate = (route: string) => {
     setCurrentRoute(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -147,8 +138,13 @@ function AppContent() {
     }
   };
 
-  const handleLoginSuccess = (role: UserRole, _targetClass?: string) => {
-    exitDemoMode();
+  const scheduleClassQuery = new URLSearchParams(currentRoute.split('?')[1] || '').get('class') || '8A';
+
+  const handleLoginSuccess = (role: UserRole, targetClass?: string) => {
+    if (targetClass) {
+      navigate(`schedule?class=${encodeURIComponent(targetClass)}`);
+      return;
+    }
     const normalized = normalizeAppRole(role);
     if (normalized === 'super_admin') {
       setSuperAdminTab('dashboard');
@@ -162,12 +158,6 @@ function AppContent() {
     } else {
       navigate('dashboard');
     }
-  };
-
-  const handleDemoEnter = () => {
-    enterDemoMode();
-    setIsLoginModalOpen(false);
-    navigate('dashboard');
   };
 
   const renderForbiddenScreen = (title: string, description: string, loginLabel: string) => (
@@ -203,7 +193,6 @@ function AppContent() {
         isOpen={isLoginModalOpen}
         onClose={() => setIsLoginModalOpen(false)}
         onSuccess={handleLoginSuccess}
-        onDemoEnter={handleDemoEnter}
       />
     </div>
   );
@@ -214,7 +203,6 @@ function AppContent() {
       <LoginPage
         navigate={navigate}
         onSuccess={handleLoginSuccess}
-        onDemoEnter={handleDemoEnter}
       />
     );
   }
@@ -357,7 +345,7 @@ function AppContent() {
 
   // Route: Digital Ecosystem Workspace
   if (ECOSYSTEM_ROUTES.has(routePath)) {
-    const normalizedRoute = routePath === 'ecosystem' || routePath === 'demo' ? 'dashboard' : routePath;
+    const normalizedRoute = routePath === 'ecosystem' ? 'dashboard' : routePath;
     return (
       <>
         <EcosystemLayout
@@ -392,7 +380,6 @@ function AppContent() {
           isOpen={isLoginModalOpen}
           onClose={() => setIsLoginModalOpen(false)}
           onSuccess={handleLoginSuccess}
-          onDemoEnter={handleDemoEnter}
         />
       </>
     );
@@ -415,7 +402,7 @@ function AppContent() {
         {routePath === 'home' && (
           <HomePage navigate={navigate} openLoginModal={() => setIsLoginModalOpen(true)} />
         )}
-        {routePath === 'schedule' && <SchedulePage initialClass="8A" />}
+        {routePath === 'schedule' && <SchedulePage initialClass={scheduleClassQuery} />}
         {routePath === 'about' && <AboutPage />}
         {routePath === 'teachers' && <TeachersPage />}
         {routePath === 'news' && <NewsPage navigate={navigate} />}
@@ -434,7 +421,6 @@ function AppContent() {
         isOpen={isLoginModalOpen}
         onClose={() => setIsLoginModalOpen(false)}
         onSuccess={handleLoginSuccess}
-        onDemoEnter={handleDemoEnter}
       />
     </div>
   );
@@ -443,9 +429,7 @@ function AppContent() {
 export default function App() {
   return (
     <AuthProvider>
-      <DemoProvider>
-        <AppContent />
-      </DemoProvider>
+      <AppContent />
     </AuthProvider>
   );
 }

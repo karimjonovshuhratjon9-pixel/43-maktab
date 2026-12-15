@@ -543,7 +543,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({ initialClass = '8A' 
                                     O‘tgan
                                   </span>
                                 )}
-                                {isUpcoming && item === todayData.nextLesson && (
+                                {isUpcoming && todayData.nextLesson && item.id === todayData.nextLesson.id && (
                                   <span className="text-[11px] font-bold text-cyan-300 bg-cyan-500/15 px-2 py-0.5 rounded-md border border-cyan-400/25">
                                     Keyingi dars
                                   </span>

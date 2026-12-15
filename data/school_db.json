@@ -39,9 +39,37 @@
       "id": "usr-admin-1",
       "username": "ShuhratjonDEV",
       "passwordHash": "$2b$10$fLNBU9.9.RCLd7eZPE/zEOIZmh/xMDNGCcjNiHwIxdGnHE2nKjRtq",
-      "role": "ADMIN",
+      "role": "admin",
       "fullName": "Karimjonov Shuhratjon",
-      "createdAt": "2026-10-08T10:14:28.421Z"
+      "createdAt": "2026-10-08T10:14:28.421Z",
+      "status": "active"
+    },
+    {
+      "id": "usr-sadmin-1797328063883-hsv1",
+      "username": "shuhratjon_01",
+      "passwordHash": "$2b$10$hxN7V8kZ2OcRbDZIVFwwvelr6fZH1bhir6WgWdzsTMy.Ahe/z1AHu",
+      "role": "super_admin",
+      "status": "active",
+      "fullName": "Shuhratjon Karimjonov",
+      "preferences": {
+        "compactSidebar": false,
+        "notificationsEnabled": true
+      },
+      "createdAt": "2026-12-15T09:47:43.883Z"
+    },
+    {
+      "id": "usr-adm-1797328123609-9qhd",
+      "username": "anvarjon_43",
+      "passwordHash": "$2b$10$QIaza6gZdoT27p.Rnl1Qw.IgJo0KuzV71j/hI7VDpq/BK2DRSeMPK",
+      "role": "admin",
+      "status": "active",
+      "fullName": "Abdullayev Anvarjon",
+      "subject": "Psixolog",
+      "preferences": {
+        "compactSidebar": false,
+        "notificationsEnabled": true
+      },
+      "createdAt": "2026-12-15T09:48:43.609Z"
     }
   ],
   "teachers": [
@@ -7525,6 +7553,48 @@
   ],
   "activityLogs": [
     {
+      "id": "act-1797329398842-vhva",
+      "adminUsername": "shuhratjon_01",
+      "action": "LOGIN",
+      "details": "super_admin tizimga kirdi",
+      "timestamp": "2026-12-15T10:09:58.842Z"
+    },
+    {
+      "id": "act-1797328045552-95ou",
+      "adminUsername": "ShuhratjonDEV",
+      "action": "LOGIN",
+      "details": "admin tizimga kirdi",
+      "timestamp": "2026-12-15T09:47:25.552Z"
+    },
+    {
+      "id": "act-1796121104578-jaqg",
+      "adminUsername": "ShuhratjonDEV",
+      "action": "LOGIN",
+      "details": "admin tizimga kirdi",
+      "timestamp": "2026-12-01T10:31:44.578Z"
+    },
+    {
+      "id": "act-1796121037056-eyit",
+      "adminUsername": "ShuhratjonDEV",
+      "action": "LOGIN",
+      "details": "admin tizimga kirdi",
+      "timestamp": "2026-12-01T10:30:37.056Z"
+    },
+    {
+      "id": "act-1796120957641-j2bh",
+      "adminUsername": "ShuhratjonDEV",
+      "action": "LOGIN",
+      "details": "admin tizimga kirdi",
+      "timestamp": "2026-12-01T10:29:17.641Z"
+    },
+    {
+      "id": "act-1796120956152-upbw",
+      "adminUsername": "ShuhratjonDEV",
+      "action": "LOGIN",
+      "details": "admin tizimga kirdi",
+      "timestamp": "2026-12-01T10:29:16.152Z"
+    },
+    {
       "id": "act-1791990976015-xdd1",
       "adminUsername": "ShuhratjonDEV",
       "action": "SCHOOL_UPDATE",
@@ -7741,5 +7811,2610 @@
       "details": "43-maktab platformasi tasdiqlangan ma’lumotlar bilan ishga tushirildi",
       "timestamp": "2026-10-08T10:14:28.422Z"
     }
-  ]
+  ],
+  "events": [],
+  "eventRegistrations": [],
+  "smartReports": [],
+  "libraryResources": [],
+  "studentVoice": [],
+  "digitalReports": [],
+  "notifications": [],
+  "aiConversations": [
+    {
+      "id": "conv-1797328045568-gtzj",
+      "userId": "usr-admin-1",
+      "title": "Salom test",
+      "messages": [
+        {
+          "id": "msg-u-1797328045568",
+          "role": "user",
+          "content": "Salom test",
+          "createdAt": "2026-12-15T09:47:25.568Z"
+        },
+        {
+          "id": "msg-a-1797328052797",
+          "role": "assistant",
+          "content": "Assalomu alaykum! Farg‘ona viloyati, Oltiariq tumani, Katput qishlog‘i 43-umumiy o‘rta ta’lim maktabining rasmiy \"43 AI Assistant\" xizmatiga xush kelibsiz!\n\nTest muvaffaqiyatli o‘tdi. Men ishga tayyorman! Sizga quyidagi yo‘nalishlarda yordam bera olaman:\n\n*   **Maktab platformalari:** *School Pulse, Smart Davomat, Smart School Report, Event Center, Digital Library, Student Voice* yoki *Digital Map* bo‘yicha savollar.\n*   **Ta’limiy yo‘nalish:** IT, dasturlash (Python, Web), sun’iy intellekt, prompt muhandisligi yoki kiberxavfsizlik bo‘yicha maslahatlar.\n*   **Tashkiliy masalalar:** Dars jadvalini aniqlashtirish yoki tadbirlarga ro‘yxatdan o‘tish.\n\nSizga qanday yordam bera olaman?",
+          "createdAt": "2026-12-15T09:47:32.797Z"
+        }
+      ],
+      "createdAt": "2026-12-15T09:47:25.568Z",
+      "updatedAt": "2026-12-15T09:47:32.797Z"
+    }
+  ],
+  "aiUsageStats": {
+    "totalQueries": 5,
+    "lastQueryAt": "2026-12-15T10:14:00.485Z"
+  },
+  "students": [
+    {
+      "id": "stu-1a-1",
+      "fullName": "Karimov Azizbek",
+      "className": "1A",
+      "studentCode": "43M-1A-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1a-2",
+      "fullName": "Tursunova Madina",
+      "className": "1A",
+      "studentCode": "43M-1A-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1a-3",
+      "fullName": "Ergashev Jasurbek",
+      "className": "1A",
+      "studentCode": "43M-1A-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1a-4",
+      "fullName": "Xolmatova Dilnoza",
+      "className": "1A",
+      "studentCode": "43M-1A-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1a-5",
+      "fullName": "Yuldashev Sardorbek",
+      "className": "1A",
+      "studentCode": "43M-1A-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1a-6",
+      "fullName": "Qodirova Mohinur",
+      "className": "1A",
+      "studentCode": "43M-1A-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1a-7",
+      "fullName": "Rahimov Bekzod",
+      "className": "1A",
+      "studentCode": "43M-1A-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1a-8",
+      "fullName": "Ismoilova Sevinch",
+      "className": "1A",
+      "studentCode": "43M-1A-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1b-1",
+      "fullName": "Qodirov Dilnoza",
+      "className": "1B",
+      "studentCode": "43M-1B-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1b-2",
+      "fullName": "Rahimova Sardorbek",
+      "className": "1B",
+      "studentCode": "43M-1B-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1b-3",
+      "fullName": "Ismoilov Mohinur",
+      "className": "1B",
+      "studentCode": "43M-1B-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1b-4",
+      "fullName": "Sultonova Bekzod",
+      "className": "1B",
+      "studentCode": "43M-1B-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1b-5",
+      "fullName": "Nazarov Sevinch",
+      "className": "1B",
+      "studentCode": "43M-1B-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1b-6",
+      "fullName": "Mamatqulova Shohruh",
+      "className": "1B",
+      "studentCode": "43M-1B-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1b-7",
+      "fullName": "Ro‘ziyev Ziyoda",
+      "className": "1B",
+      "studentCode": "43M-1B-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1b-8",
+      "fullName": "Oripova Dostonbek",
+      "className": "1B",
+      "studentCode": "43M-1B-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1d-1",
+      "fullName": "Mamatqulov Bekzod",
+      "className": "1D",
+      "studentCode": "43M-1D-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1d-2",
+      "fullName": "Ro‘ziyeva Sevinch",
+      "className": "1D",
+      "studentCode": "43M-1D-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1d-3",
+      "fullName": "Oripov Shohruh",
+      "className": "1D",
+      "studentCode": "43M-1D-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1d-4",
+      "fullName": "Abdurahmonova Ziyoda",
+      "className": "1D",
+      "studentCode": "43M-1D-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1d-5",
+      "fullName": "Valiyev Dostonbek",
+      "className": "1D",
+      "studentCode": "43M-1D-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1d-6",
+      "fullName": "Sharipova Gulsanam",
+      "className": "1D",
+      "studentCode": "43M-1D-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1d-7",
+      "fullName": "Karimov Boburjon",
+      "className": "1D",
+      "studentCode": "43M-1D-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-1d-8",
+      "fullName": "Tursunova Nigina",
+      "className": "1D",
+      "studentCode": "43M-1D-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2a-1",
+      "fullName": "Sharipov Ziyoda",
+      "className": "2A",
+      "studentCode": "43M-2A-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2a-2",
+      "fullName": "Karimova Dostonbek",
+      "className": "2A",
+      "studentCode": "43M-2A-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2a-3",
+      "fullName": "Tursunov Gulsanam",
+      "className": "2A",
+      "studentCode": "43M-2A-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2a-4",
+      "fullName": "Ergasheva Boburjon",
+      "className": "2A",
+      "studentCode": "43M-2A-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2a-5",
+      "fullName": "Xolmatov Nigina",
+      "className": "2A",
+      "studentCode": "43M-2A-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2a-6",
+      "fullName": "Yuldasheva Ulug‘bek",
+      "className": "2A",
+      "studentCode": "43M-2A-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2a-7",
+      "fullName": "Qodirov Ruxshona",
+      "className": "2A",
+      "studentCode": "43M-2A-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2a-8",
+      "fullName": "Rahimova Azizbek",
+      "className": "2A",
+      "studentCode": "43M-2A-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2b-1",
+      "fullName": "Yuldashev Boburjon",
+      "className": "2B",
+      "studentCode": "43M-2B-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2b-2",
+      "fullName": "Qodirova Nigina",
+      "className": "2B",
+      "studentCode": "43M-2B-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2b-3",
+      "fullName": "Rahimov Ulug‘bek",
+      "className": "2B",
+      "studentCode": "43M-2B-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2b-4",
+      "fullName": "Ismoilova Ruxshona",
+      "className": "2B",
+      "studentCode": "43M-2B-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2b-5",
+      "fullName": "Sultonov Azizbek",
+      "className": "2B",
+      "studentCode": "43M-2B-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2b-6",
+      "fullName": "Nazarova Madina",
+      "className": "2B",
+      "studentCode": "43M-2B-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2b-7",
+      "fullName": "Mamatqulov Jasurbek",
+      "className": "2B",
+      "studentCode": "43M-2B-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2b-8",
+      "fullName": "Ro‘ziyeva Dilnoza",
+      "className": "2B",
+      "studentCode": "43M-2B-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2d-1",
+      "fullName": "Nazarov Ruxshona",
+      "className": "2D",
+      "studentCode": "43M-2D-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2d-2",
+      "fullName": "Mamatqulova Azizbek",
+      "className": "2D",
+      "studentCode": "43M-2D-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2d-3",
+      "fullName": "Ro‘ziyev Madina",
+      "className": "2D",
+      "studentCode": "43M-2D-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2d-4",
+      "fullName": "Oripova Jasurbek",
+      "className": "2D",
+      "studentCode": "43M-2D-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2d-5",
+      "fullName": "Abdurahmonov Dilnoza",
+      "className": "2D",
+      "studentCode": "43M-2D-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2d-6",
+      "fullName": "Valiyeva Sardorbek",
+      "className": "2D",
+      "studentCode": "43M-2D-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2d-7",
+      "fullName": "Sharipov Mohinur",
+      "className": "2D",
+      "studentCode": "43M-2D-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-2d-8",
+      "fullName": "Karimova Bekzod",
+      "className": "2D",
+      "studentCode": "43M-2D-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3a-1",
+      "fullName": "Valiyev Jasurbek",
+      "className": "3A",
+      "studentCode": "43M-3A-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3a-2",
+      "fullName": "Sharipova Dilnoza",
+      "className": "3A",
+      "studentCode": "43M-3A-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3a-3",
+      "fullName": "Karimov Sardorbek",
+      "className": "3A",
+      "studentCode": "43M-3A-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3a-4",
+      "fullName": "Tursunova Mohinur",
+      "className": "3A",
+      "studentCode": "43M-3A-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3a-5",
+      "fullName": "Ergashev Bekzod",
+      "className": "3A",
+      "studentCode": "43M-3A-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3a-6",
+      "fullName": "Xolmatova Sevinch",
+      "className": "3A",
+      "studentCode": "43M-3A-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3a-7",
+      "fullName": "Yuldashev Shohruh",
+      "className": "3A",
+      "studentCode": "43M-3A-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3a-8",
+      "fullName": "Qodirova Ziyoda",
+      "className": "3A",
+      "studentCode": "43M-3A-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3b-1",
+      "fullName": "Xolmatov Mohinur",
+      "className": "3B",
+      "studentCode": "43M-3B-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3b-2",
+      "fullName": "Yuldasheva Bekzod",
+      "className": "3B",
+      "studentCode": "43M-3B-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3b-3",
+      "fullName": "Qodirov Sevinch",
+      "className": "3B",
+      "studentCode": "43M-3B-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3b-4",
+      "fullName": "Rahimova Shohruh",
+      "className": "3B",
+      "studentCode": "43M-3B-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3b-5",
+      "fullName": "Ismoilov Ziyoda",
+      "className": "3B",
+      "studentCode": "43M-3B-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3b-6",
+      "fullName": "Sultonova Dostonbek",
+      "className": "3B",
+      "studentCode": "43M-3B-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3b-7",
+      "fullName": "Nazarov Gulsanam",
+      "className": "3B",
+      "studentCode": "43M-3B-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-3b-8",
+      "fullName": "Mamatqulova Boburjon",
+      "className": "3B",
+      "studentCode": "43M-3B-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4a-1",
+      "fullName": "Sultonov Shohruh",
+      "className": "4A",
+      "studentCode": "43M-4A-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4a-2",
+      "fullName": "Nazarova Ziyoda",
+      "className": "4A",
+      "studentCode": "43M-4A-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4a-3",
+      "fullName": "Mamatqulov Dostonbek",
+      "className": "4A",
+      "studentCode": "43M-4A-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4a-4",
+      "fullName": "Ro‘ziyeva Gulsanam",
+      "className": "4A",
+      "studentCode": "43M-4A-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4a-5",
+      "fullName": "Oripov Boburjon",
+      "className": "4A",
+      "studentCode": "43M-4A-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4a-6",
+      "fullName": "Abdurahmonova Nigina",
+      "className": "4A",
+      "studentCode": "43M-4A-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4a-7",
+      "fullName": "Valiyev Ulug‘bek",
+      "className": "4A",
+      "studentCode": "43M-4A-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4a-8",
+      "fullName": "Sharipova Ruxshona",
+      "className": "4A",
+      "studentCode": "43M-4A-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4b-1",
+      "fullName": "Abdurahmonov Gulsanam",
+      "className": "4B",
+      "studentCode": "43M-4B-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4b-2",
+      "fullName": "Valiyeva Boburjon",
+      "className": "4B",
+      "studentCode": "43M-4B-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4b-3",
+      "fullName": "Sharipov Nigina",
+      "className": "4B",
+      "studentCode": "43M-4B-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4b-4",
+      "fullName": "Karimova Ulug‘bek",
+      "className": "4B",
+      "studentCode": "43M-4B-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4b-5",
+      "fullName": "Tursunov Ruxshona",
+      "className": "4B",
+      "studentCode": "43M-4B-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4b-6",
+      "fullName": "Ergasheva Azizbek",
+      "className": "4B",
+      "studentCode": "43M-4B-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4b-7",
+      "fullName": "Xolmatov Madina",
+      "className": "4B",
+      "studentCode": "43M-4B-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-4b-8",
+      "fullName": "Yuldasheva Jasurbek",
+      "className": "4B",
+      "studentCode": "43M-4B-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5a-1",
+      "fullName": "Ergashev Ulug‘bek",
+      "className": "5A",
+      "studentCode": "43M-5A-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5a-2",
+      "fullName": "Xolmatova Ruxshona",
+      "className": "5A",
+      "studentCode": "43M-5A-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5a-3",
+      "fullName": "Yuldashev Azizbek",
+      "className": "5A",
+      "studentCode": "43M-5A-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5a-4",
+      "fullName": "Qodirova Madina",
+      "className": "5A",
+      "studentCode": "43M-5A-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5a-5",
+      "fullName": "Rahimov Jasurbek",
+      "className": "5A",
+      "studentCode": "43M-5A-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5a-6",
+      "fullName": "Ismoilova Dilnoza",
+      "className": "5A",
+      "studentCode": "43M-5A-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5a-7",
+      "fullName": "Sultonov Sardorbek",
+      "className": "5A",
+      "studentCode": "43M-5A-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5a-8",
+      "fullName": "Nazarova Mohinur",
+      "className": "5A",
+      "studentCode": "43M-5A-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5b-1",
+      "fullName": "Ismoilov Madina",
+      "className": "5B",
+      "studentCode": "43M-5B-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5b-2",
+      "fullName": "Sultonova Jasurbek",
+      "className": "5B",
+      "studentCode": "43M-5B-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5b-3",
+      "fullName": "Nazarov Dilnoza",
+      "className": "5B",
+      "studentCode": "43M-5B-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5b-4",
+      "fullName": "Mamatqulova Sardorbek",
+      "className": "5B",
+      "studentCode": "43M-5B-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5b-5",
+      "fullName": "Ro‘ziyev Mohinur",
+      "className": "5B",
+      "studentCode": "43M-5B-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5b-6",
+      "fullName": "Oripova Bekzod",
+      "className": "5B",
+      "studentCode": "43M-5B-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5b-7",
+      "fullName": "Abdurahmonov Sevinch",
+      "className": "5B",
+      "studentCode": "43M-5B-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-5b-8",
+      "fullName": "Valiyeva Shohruh",
+      "className": "5B",
+      "studentCode": "43M-5B-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6a-1",
+      "fullName": "Oripov Sardorbek",
+      "className": "6A",
+      "studentCode": "43M-6A-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6a-2",
+      "fullName": "Abdurahmonova Mohinur",
+      "className": "6A",
+      "studentCode": "43M-6A-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6a-3",
+      "fullName": "Valiyev Bekzod",
+      "className": "6A",
+      "studentCode": "43M-6A-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6a-4",
+      "fullName": "Sharipova Sevinch",
+      "className": "6A",
+      "studentCode": "43M-6A-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6a-5",
+      "fullName": "Karimov Shohruh",
+      "className": "6A",
+      "studentCode": "43M-6A-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6a-6",
+      "fullName": "Tursunova Ziyoda",
+      "className": "6A",
+      "studentCode": "43M-6A-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6a-7",
+      "fullName": "Ergashev Dostonbek",
+      "className": "6A",
+      "studentCode": "43M-6A-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6a-8",
+      "fullName": "Xolmatova Gulsanam",
+      "className": "6A",
+      "studentCode": "43M-6A-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6b-1",
+      "fullName": "Tursunov Sevinch",
+      "className": "6B",
+      "studentCode": "43M-6B-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6b-2",
+      "fullName": "Ergasheva Shohruh",
+      "className": "6B",
+      "studentCode": "43M-6B-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6b-3",
+      "fullName": "Xolmatov Ziyoda",
+      "className": "6B",
+      "studentCode": "43M-6B-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6b-4",
+      "fullName": "Yuldasheva Dostonbek",
+      "className": "6B",
+      "studentCode": "43M-6B-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6b-5",
+      "fullName": "Qodirov Gulsanam",
+      "className": "6B",
+      "studentCode": "43M-6B-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6b-6",
+      "fullName": "Rahimova Boburjon",
+      "className": "6B",
+      "studentCode": "43M-6B-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6b-7",
+      "fullName": "Ismoilov Nigina",
+      "className": "6B",
+      "studentCode": "43M-6B-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-6b-8",
+      "fullName": "Sultonova Ulug‘bek",
+      "className": "6B",
+      "studentCode": "43M-6B-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7a-1",
+      "fullName": "Rahimov Dostonbek",
+      "className": "7A",
+      "studentCode": "43M-7A-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7a-2",
+      "fullName": "Ismoilova Gulsanam",
+      "className": "7A",
+      "studentCode": "43M-7A-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7a-3",
+      "fullName": "Sultonov Boburjon",
+      "className": "7A",
+      "studentCode": "43M-7A-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7a-4",
+      "fullName": "Nazarova Nigina",
+      "className": "7A",
+      "studentCode": "43M-7A-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7a-5",
+      "fullName": "Mamatqulov Ulug‘bek",
+      "className": "7A",
+      "studentCode": "43M-7A-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7a-6",
+      "fullName": "Ro‘ziyeva Ruxshona",
+      "className": "7A",
+      "studentCode": "43M-7A-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7a-7",
+      "fullName": "Oripov Azizbek",
+      "className": "7A",
+      "studentCode": "43M-7A-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7a-8",
+      "fullName": "Abdurahmonova Madina",
+      "className": "7A",
+      "studentCode": "43M-7A-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7b-1",
+      "fullName": "Ro‘ziyev Nigina",
+      "className": "7B",
+      "studentCode": "43M-7B-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7b-2",
+      "fullName": "Oripova Ulug‘bek",
+      "className": "7B",
+      "studentCode": "43M-7B-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7b-3",
+      "fullName": "Abdurahmonov Ruxshona",
+      "className": "7B",
+      "studentCode": "43M-7B-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7b-4",
+      "fullName": "Valiyeva Azizbek",
+      "className": "7B",
+      "studentCode": "43M-7B-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7b-5",
+      "fullName": "Sharipov Madina",
+      "className": "7B",
+      "studentCode": "43M-7B-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7b-6",
+      "fullName": "Karimova Jasurbek",
+      "className": "7B",
+      "studentCode": "43M-7B-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7b-7",
+      "fullName": "Tursunov Dilnoza",
+      "className": "7B",
+      "studentCode": "43M-7B-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-7b-8",
+      "fullName": "Ergasheva Sardorbek",
+      "className": "7B",
+      "studentCode": "43M-7B-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8a-1",
+      "fullName": "Karimov Azizbek",
+      "className": "8A",
+      "studentCode": "43M-8A-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8a-2",
+      "fullName": "Tursunova Madina",
+      "className": "8A",
+      "studentCode": "43M-8A-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8a-3",
+      "fullName": "Ergashev Jasurbek",
+      "className": "8A",
+      "studentCode": "43M-8A-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8a-4",
+      "fullName": "Xolmatova Dilnoza",
+      "className": "8A",
+      "studentCode": "43M-8A-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8a-5",
+      "fullName": "Yuldashev Sardorbek",
+      "className": "8A",
+      "studentCode": "43M-8A-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8a-6",
+      "fullName": "Qodirova Mohinur",
+      "className": "8A",
+      "studentCode": "43M-8A-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8a-7",
+      "fullName": "Rahimov Bekzod",
+      "className": "8A",
+      "studentCode": "43M-8A-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8a-8",
+      "fullName": "Ismoilova Sevinch",
+      "className": "8A",
+      "studentCode": "43M-8A-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8b-1",
+      "fullName": "Qodirov Dilnoza",
+      "className": "8B",
+      "studentCode": "43M-8B-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8b-2",
+      "fullName": "Rahimova Sardorbek",
+      "className": "8B",
+      "studentCode": "43M-8B-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8b-3",
+      "fullName": "Ismoilov Mohinur",
+      "className": "8B",
+      "studentCode": "43M-8B-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8b-4",
+      "fullName": "Sultonova Bekzod",
+      "className": "8B",
+      "studentCode": "43M-8B-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8b-5",
+      "fullName": "Nazarov Sevinch",
+      "className": "8B",
+      "studentCode": "43M-8B-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8b-6",
+      "fullName": "Mamatqulova Shohruh",
+      "className": "8B",
+      "studentCode": "43M-8B-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8b-7",
+      "fullName": "Ro‘ziyev Ziyoda",
+      "className": "8B",
+      "studentCode": "43M-8B-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-8b-8",
+      "fullName": "Oripova Dostonbek",
+      "className": "8B",
+      "studentCode": "43M-8B-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9a-1",
+      "fullName": "Mamatqulov Bekzod",
+      "className": "9A",
+      "studentCode": "43M-9A-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9a-2",
+      "fullName": "Ro‘ziyeva Sevinch",
+      "className": "9A",
+      "studentCode": "43M-9A-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9a-3",
+      "fullName": "Oripov Shohruh",
+      "className": "9A",
+      "studentCode": "43M-9A-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9a-4",
+      "fullName": "Abdurahmonova Ziyoda",
+      "className": "9A",
+      "studentCode": "43M-9A-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9a-5",
+      "fullName": "Valiyev Dostonbek",
+      "className": "9A",
+      "studentCode": "43M-9A-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9a-6",
+      "fullName": "Sharipova Gulsanam",
+      "className": "9A",
+      "studentCode": "43M-9A-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9a-7",
+      "fullName": "Karimov Boburjon",
+      "className": "9A",
+      "studentCode": "43M-9A-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9a-8",
+      "fullName": "Tursunova Nigina",
+      "className": "9A",
+      "studentCode": "43M-9A-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9b-1",
+      "fullName": "Sharipov Ziyoda",
+      "className": "9B",
+      "studentCode": "43M-9B-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9b-2",
+      "fullName": "Karimova Dostonbek",
+      "className": "9B",
+      "studentCode": "43M-9B-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9b-3",
+      "fullName": "Tursunov Gulsanam",
+      "className": "9B",
+      "studentCode": "43M-9B-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9b-4",
+      "fullName": "Ergasheva Boburjon",
+      "className": "9B",
+      "studentCode": "43M-9B-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9b-5",
+      "fullName": "Xolmatov Nigina",
+      "className": "9B",
+      "studentCode": "43M-9B-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9b-6",
+      "fullName": "Yuldasheva Ulug‘bek",
+      "className": "9B",
+      "studentCode": "43M-9B-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9b-7",
+      "fullName": "Qodirov Ruxshona",
+      "className": "9B",
+      "studentCode": "43M-9B-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-9b-8",
+      "fullName": "Rahimova Azizbek",
+      "className": "9B",
+      "studentCode": "43M-9B-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10a-1",
+      "fullName": "Yuldashev Boburjon",
+      "className": "10A",
+      "studentCode": "43M-10A-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10a-2",
+      "fullName": "Qodirova Nigina",
+      "className": "10A",
+      "studentCode": "43M-10A-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10a-3",
+      "fullName": "Rahimov Ulug‘bek",
+      "className": "10A",
+      "studentCode": "43M-10A-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10a-4",
+      "fullName": "Ismoilova Ruxshona",
+      "className": "10A",
+      "studentCode": "43M-10A-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10a-5",
+      "fullName": "Sultonov Azizbek",
+      "className": "10A",
+      "studentCode": "43M-10A-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10a-6",
+      "fullName": "Nazarova Madina",
+      "className": "10A",
+      "studentCode": "43M-10A-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10a-7",
+      "fullName": "Mamatqulov Jasurbek",
+      "className": "10A",
+      "studentCode": "43M-10A-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10a-8",
+      "fullName": "Ro‘ziyeva Dilnoza",
+      "className": "10A",
+      "studentCode": "43M-10A-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10b-1",
+      "fullName": "Nazarov Ruxshona",
+      "className": "10B",
+      "studentCode": "43M-10B-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10b-2",
+      "fullName": "Mamatqulova Azizbek",
+      "className": "10B",
+      "studentCode": "43M-10B-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10b-3",
+      "fullName": "Ro‘ziyev Madina",
+      "className": "10B",
+      "studentCode": "43M-10B-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10b-4",
+      "fullName": "Oripova Jasurbek",
+      "className": "10B",
+      "studentCode": "43M-10B-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10b-5",
+      "fullName": "Abdurahmonov Dilnoza",
+      "className": "10B",
+      "studentCode": "43M-10B-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10b-6",
+      "fullName": "Valiyeva Sardorbek",
+      "className": "10B",
+      "studentCode": "43M-10B-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10b-7",
+      "fullName": "Sharipov Mohinur",
+      "className": "10B",
+      "studentCode": "43M-10B-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-10b-8",
+      "fullName": "Karimova Bekzod",
+      "className": "10B",
+      "studentCode": "43M-10B-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-11a-1",
+      "fullName": "Valiyev Jasurbek",
+      "className": "11A",
+      "studentCode": "43M-11A-01",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-11a-2",
+      "fullName": "Sharipova Dilnoza",
+      "className": "11A",
+      "studentCode": "43M-11A-02",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-11a-3",
+      "fullName": "Karimov Sardorbek",
+      "className": "11A",
+      "studentCode": "43M-11A-03",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-11a-4",
+      "fullName": "Tursunova Mohinur",
+      "className": "11A",
+      "studentCode": "43M-11A-04",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-11a-5",
+      "fullName": "Ergashev Bekzod",
+      "className": "11A",
+      "studentCode": "43M-11A-05",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-11a-6",
+      "fullName": "Xolmatova Sevinch",
+      "className": "11A",
+      "studentCode": "43M-11A-06",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-11a-7",
+      "fullName": "Yuldashev Shohruh",
+      "className": "11A",
+      "studentCode": "43M-11A-07",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    },
+    {
+      "id": "stu-11a-8",
+      "fullName": "Qodirova Ziyoda",
+      "className": "11A",
+      "studentCode": "43M-11A-08",
+      "status": "active",
+      "createdAt": "2026-12-01T10:28:36.974Z"
+    }
+  ],
+  "teacherClasses": [],
+  "attendanceSessions": [
+    {
+      "id": "att-ses-1797329513617-u6f3",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 4,
+      "teacherId": "usr-sadmin-1797328063883-hsv1",
+      "teacherName": "Shuhratjon Karimjonov",
+      "createdAt": "2026-12-15T10:11:53.617Z",
+      "updatedAt": "2026-12-15T10:12:09.389Z"
+    },
+    {
+      "id": "att-ses-1797329477293-y39a",
+      "className": "3A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "teacherId": "usr-sadmin-1797328063883-hsv1",
+      "teacherName": "Shuhratjon Karimjonov",
+      "createdAt": "2026-12-15T10:11:17.293Z",
+      "updatedAt": "2026-12-15T10:11:17.293Z"
+    },
+    {
+      "id": "att-ses-1797329464216-9yi2",
+      "className": "9B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "teacherId": "usr-sadmin-1797328063883-hsv1",
+      "teacherName": "Shuhratjon Karimjonov",
+      "createdAt": "2026-12-15T10:11:04.216Z",
+      "updatedAt": "2026-12-15T10:11:04.216Z"
+    },
+    {
+      "id": "att-ses-1797329456979-bpg8",
+      "className": "10A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "teacherId": "usr-sadmin-1797328063883-hsv1",
+      "teacherName": "Shuhratjon Karimjonov",
+      "createdAt": "2026-12-15T10:10:56.979Z",
+      "updatedAt": "2026-12-15T10:10:56.979Z"
+    },
+    {
+      "id": "att-ses-1797329449717-s7gq",
+      "className": "8B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "teacherId": "usr-sadmin-1797328063883-hsv1",
+      "teacherName": "Shuhratjon Karimjonov",
+      "createdAt": "2026-12-15T10:10:49.717Z",
+      "updatedAt": "2026-12-15T10:11:10.792Z"
+    },
+    {
+      "id": "att-ses-1797329440969-6abs",
+      "className": "9A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "teacherId": "usr-sadmin-1797328063883-hsv1",
+      "teacherName": "Shuhratjon Karimjonov",
+      "createdAt": "2026-12-15T10:10:40.969Z",
+      "updatedAt": "2026-12-15T10:10:40.969Z"
+    },
+    {
+      "id": "att-ses-1797329422144-hjmt",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "teacherId": "usr-sadmin-1797328063883-hsv1",
+      "teacherName": "Shuhratjon Karimjonov",
+      "createdAt": "2026-12-15T10:10:22.144Z",
+      "updatedAt": "2026-12-15T10:11:39.780Z"
+    }
+  ],
+  "attendanceRecords": [
+    {
+      "id": "att-rec-1797329422144-u863s",
+      "sessionId": "att-ses-1797329422144-hjmt",
+      "studentId": "stu-1a-3",
+      "studentName": "Ergashev Jasurbek",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:39.780Z"
+    },
+    {
+      "id": "att-rec-1797329422145-hp62c",
+      "sessionId": "att-ses-1797329422144-hjmt",
+      "studentId": "stu-1a-8",
+      "studentName": "Ismoilova Sevinch",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:39.780Z"
+    },
+    {
+      "id": "att-rec-1797329422145-9mucs",
+      "sessionId": "att-ses-1797329422144-hjmt",
+      "studentId": "stu-1a-1",
+      "studentName": "Karimov Azizbek",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:39.780Z"
+    },
+    {
+      "id": "att-rec-1797329422145-xln0q",
+      "sessionId": "att-ses-1797329422144-hjmt",
+      "studentId": "stu-1a-6",
+      "studentName": "Qodirova Mohinur",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:39.780Z"
+    },
+    {
+      "id": "att-rec-1797329422145-2e7t6",
+      "sessionId": "att-ses-1797329422144-hjmt",
+      "studentId": "stu-1a-7",
+      "studentName": "Rahimov Bekzod",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:39.780Z"
+    },
+    {
+      "id": "att-rec-1797329422145-vtewi",
+      "sessionId": "att-ses-1797329422144-hjmt",
+      "studentId": "stu-1a-2",
+      "studentName": "Tursunova Madina",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:39.780Z"
+    },
+    {
+      "id": "att-rec-1797329422145-8fv7x",
+      "sessionId": "att-ses-1797329422144-hjmt",
+      "studentId": "stu-1a-4",
+      "studentName": "Xolmatova Dilnoza",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:39.780Z"
+    },
+    {
+      "id": "att-rec-1797329422145-ht2fz",
+      "sessionId": "att-ses-1797329422144-hjmt",
+      "studentId": "stu-1a-5",
+      "studentName": "Yuldashev Sardorbek",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:39.780Z"
+    },
+    {
+      "id": "att-rec-1797329440969-lgza6",
+      "sessionId": "att-ses-1797329440969-6abs",
+      "studentId": "stu-9a-4",
+      "studentName": "Abdurahmonova Ziyoda",
+      "className": "9A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:40.969Z"
+    },
+    {
+      "id": "att-rec-1797329440969-ddcte",
+      "sessionId": "att-ses-1797329440969-6abs",
+      "studentId": "stu-9a-7",
+      "studentName": "Karimov Boburjon",
+      "className": "9A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "unexcused",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:40.969Z"
+    },
+    {
+      "id": "att-rec-1797329440969-vvtet",
+      "sessionId": "att-ses-1797329440969-6abs",
+      "studentId": "stu-9a-1",
+      "studentName": "Mamatqulov Bekzod",
+      "className": "9A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:40.969Z"
+    },
+    {
+      "id": "att-rec-1797329440969-0q3up",
+      "sessionId": "att-ses-1797329440969-6abs",
+      "studentId": "stu-9a-3",
+      "studentName": "Oripov Shohruh",
+      "className": "9A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:40.969Z"
+    },
+    {
+      "id": "att-rec-1797329440969-h0xf2",
+      "sessionId": "att-ses-1797329440969-6abs",
+      "studentId": "stu-9a-2",
+      "studentName": "Ro‘ziyeva Sevinch",
+      "className": "9A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "unexcused",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:40.969Z"
+    },
+    {
+      "id": "att-rec-1797329440969-mrprd",
+      "sessionId": "att-ses-1797329440969-6abs",
+      "studentId": "stu-9a-6",
+      "studentName": "Sharipova Gulsanam",
+      "className": "9A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "late",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:40.969Z"
+    },
+    {
+      "id": "att-rec-1797329440969-cm5lj",
+      "sessionId": "att-ses-1797329440969-6abs",
+      "studentId": "stu-9a-8",
+      "studentName": "Tursunova Nigina",
+      "className": "9A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:40.969Z"
+    },
+    {
+      "id": "att-rec-1797329440969-pzo4c",
+      "sessionId": "att-ses-1797329440969-6abs",
+      "studentId": "stu-9a-5",
+      "studentName": "Valiyev Dostonbek",
+      "className": "9A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "late",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:40.969Z"
+    },
+    {
+      "id": "att-rec-1797329449717-pr78a",
+      "sessionId": "att-ses-1797329449717-s7gq",
+      "studentId": "stu-8b-3",
+      "studentName": "Ismoilov Mohinur",
+      "className": "8B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:10.792Z"
+    },
+    {
+      "id": "att-rec-1797329449717-x1bre",
+      "sessionId": "att-ses-1797329449717-s7gq",
+      "studentId": "stu-8b-6",
+      "studentName": "Mamatqulova Shohruh",
+      "className": "8B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:10.792Z"
+    },
+    {
+      "id": "att-rec-1797329449717-4xsx7",
+      "sessionId": "att-ses-1797329449717-s7gq",
+      "studentId": "stu-8b-5",
+      "studentName": "Nazarov Sevinch",
+      "className": "8B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:10.792Z"
+    },
+    {
+      "id": "att-rec-1797329449717-ykagg",
+      "sessionId": "att-ses-1797329449717-s7gq",
+      "studentId": "stu-8b-8",
+      "studentName": "Oripova Dostonbek",
+      "className": "8B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:10.792Z"
+    },
+    {
+      "id": "att-rec-1797329449717-7my4v",
+      "sessionId": "att-ses-1797329449717-s7gq",
+      "studentId": "stu-8b-1",
+      "studentName": "Qodirov Dilnoza",
+      "className": "8B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:10.792Z"
+    },
+    {
+      "id": "att-rec-1797329449717-gf25w",
+      "sessionId": "att-ses-1797329449717-s7gq",
+      "studentId": "stu-8b-2",
+      "studentName": "Rahimova Sardorbek",
+      "className": "8B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:10.792Z"
+    },
+    {
+      "id": "att-rec-1797329449717-604g7",
+      "sessionId": "att-ses-1797329449717-s7gq",
+      "studentId": "stu-8b-7",
+      "studentName": "Ro‘ziyev Ziyoda",
+      "className": "8B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:10.792Z"
+    },
+    {
+      "id": "att-rec-1797329449717-5egu5",
+      "sessionId": "att-ses-1797329449717-s7gq",
+      "studentId": "stu-8b-4",
+      "studentName": "Sultonova Bekzod",
+      "className": "8B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:10.792Z"
+    },
+    {
+      "id": "att-rec-1797329456979-gp4pb",
+      "sessionId": "att-ses-1797329456979-bpg8",
+      "studentId": "stu-10a-4",
+      "studentName": "Ismoilova Ruxshona",
+      "className": "10A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:56.979Z"
+    },
+    {
+      "id": "att-rec-1797329456979-3dxno",
+      "sessionId": "att-ses-1797329456979-bpg8",
+      "studentId": "stu-10a-7",
+      "studentName": "Mamatqulov Jasurbek",
+      "className": "10A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:56.979Z"
+    },
+    {
+      "id": "att-rec-1797329456979-w9cy3",
+      "sessionId": "att-ses-1797329456979-bpg8",
+      "studentId": "stu-10a-6",
+      "studentName": "Nazarova Madina",
+      "className": "10A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:56.979Z"
+    },
+    {
+      "id": "att-rec-1797329456979-z65kd",
+      "sessionId": "att-ses-1797329456979-bpg8",
+      "studentId": "stu-10a-2",
+      "studentName": "Qodirova Nigina",
+      "className": "10A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:56.979Z"
+    },
+    {
+      "id": "att-rec-1797329456979-6wjr5",
+      "sessionId": "att-ses-1797329456979-bpg8",
+      "studentId": "stu-10a-3",
+      "studentName": "Rahimov Ulug‘bek",
+      "className": "10A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:56.979Z"
+    },
+    {
+      "id": "att-rec-1797329456979-88qaj",
+      "sessionId": "att-ses-1797329456979-bpg8",
+      "studentId": "stu-10a-8",
+      "studentName": "Ro‘ziyeva Dilnoza",
+      "className": "10A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:56.979Z"
+    },
+    {
+      "id": "att-rec-1797329456979-9hqxz",
+      "sessionId": "att-ses-1797329456979-bpg8",
+      "studentId": "stu-10a-5",
+      "studentName": "Sultonov Azizbek",
+      "className": "10A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:56.979Z"
+    },
+    {
+      "id": "att-rec-1797329456979-cf7nb",
+      "sessionId": "att-ses-1797329456979-bpg8",
+      "studentId": "stu-10a-1",
+      "studentName": "Yuldashev Boburjon",
+      "className": "10A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:10:56.979Z"
+    },
+    {
+      "id": "att-rec-1797329464216-tmc69",
+      "sessionId": "att-ses-1797329464216-9yi2",
+      "studentId": "stu-9b-4",
+      "studentName": "Ergasheva Boburjon",
+      "className": "9B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:04.216Z"
+    },
+    {
+      "id": "att-rec-1797329464216-z1sd9",
+      "sessionId": "att-ses-1797329464216-9yi2",
+      "studentId": "stu-9b-2",
+      "studentName": "Karimova Dostonbek",
+      "className": "9B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:04.216Z"
+    },
+    {
+      "id": "att-rec-1797329464216-2wwpl",
+      "sessionId": "att-ses-1797329464216-9yi2",
+      "studentId": "stu-9b-7",
+      "studentName": "Qodirov Ruxshona",
+      "className": "9B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:04.216Z"
+    },
+    {
+      "id": "att-rec-1797329464216-4331z",
+      "sessionId": "att-ses-1797329464216-9yi2",
+      "studentId": "stu-9b-8",
+      "studentName": "Rahimova Azizbek",
+      "className": "9B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:04.216Z"
+    },
+    {
+      "id": "att-rec-1797329464216-193bb",
+      "sessionId": "att-ses-1797329464216-9yi2",
+      "studentId": "stu-9b-1",
+      "studentName": "Sharipov Ziyoda",
+      "className": "9B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:04.216Z"
+    },
+    {
+      "id": "att-rec-1797329464216-xvs4k",
+      "sessionId": "att-ses-1797329464216-9yi2",
+      "studentId": "stu-9b-3",
+      "studentName": "Tursunov Gulsanam",
+      "className": "9B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:04.216Z"
+    },
+    {
+      "id": "att-rec-1797329464216-q1ggr",
+      "sessionId": "att-ses-1797329464216-9yi2",
+      "studentId": "stu-9b-5",
+      "studentName": "Xolmatov Nigina",
+      "className": "9B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:04.216Z"
+    },
+    {
+      "id": "att-rec-1797329464216-ddgid",
+      "sessionId": "att-ses-1797329464216-9yi2",
+      "studentId": "stu-9b-6",
+      "studentName": "Yuldasheva Ulug‘bek",
+      "className": "9B",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:04.216Z"
+    },
+    {
+      "id": "att-rec-1797329477293-t7wgj",
+      "sessionId": "att-ses-1797329477293-y39a",
+      "studentId": "stu-3a-5",
+      "studentName": "Ergashev Bekzod",
+      "className": "3A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:17.293Z"
+    },
+    {
+      "id": "att-rec-1797329477293-qjre5",
+      "sessionId": "att-ses-1797329477293-y39a",
+      "studentId": "stu-3a-3",
+      "studentName": "Karimov Sardorbek",
+      "className": "3A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:17.293Z"
+    },
+    {
+      "id": "att-rec-1797329477293-evym5",
+      "sessionId": "att-ses-1797329477293-y39a",
+      "studentId": "stu-3a-8",
+      "studentName": "Qodirova Ziyoda",
+      "className": "3A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:17.293Z"
+    },
+    {
+      "id": "att-rec-1797329477293-sqw2c",
+      "sessionId": "att-ses-1797329477293-y39a",
+      "studentId": "stu-3a-2",
+      "studentName": "Sharipova Dilnoza",
+      "className": "3A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:17.293Z"
+    },
+    {
+      "id": "att-rec-1797329477293-eapcp",
+      "sessionId": "att-ses-1797329477293-y39a",
+      "studentId": "stu-3a-4",
+      "studentName": "Tursunova Mohinur",
+      "className": "3A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:17.293Z"
+    },
+    {
+      "id": "att-rec-1797329477293-ytqnw",
+      "sessionId": "att-ses-1797329477293-y39a",
+      "studentId": "stu-3a-1",
+      "studentName": "Valiyev Jasurbek",
+      "className": "3A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:17.293Z"
+    },
+    {
+      "id": "att-rec-1797329477293-7wbt5",
+      "sessionId": "att-ses-1797329477293-y39a",
+      "studentId": "stu-3a-6",
+      "studentName": "Xolmatova Sevinch",
+      "className": "3A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:17.293Z"
+    },
+    {
+      "id": "att-rec-1797329477293-b43mj",
+      "sessionId": "att-ses-1797329477293-y39a",
+      "studentId": "stu-3a-7",
+      "studentName": "Yuldashev Shohruh",
+      "className": "3A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 1,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:11:17.293Z"
+    },
+    {
+      "id": "att-rec-1797329513617-bmieg",
+      "sessionId": "att-ses-1797329513617-u6f3",
+      "studentId": "stu-1a-3",
+      "studentName": "Ergashev Jasurbek",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 4,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:12:09.389Z"
+    },
+    {
+      "id": "att-rec-1797329513617-53b09",
+      "sessionId": "att-ses-1797329513617-u6f3",
+      "studentId": "stu-1a-8",
+      "studentName": "Ismoilova Sevinch",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 4,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:12:09.389Z"
+    },
+    {
+      "id": "att-rec-1797329513617-58jzh",
+      "sessionId": "att-ses-1797329513617-u6f3",
+      "studentId": "stu-1a-1",
+      "studentName": "Karimov Azizbek",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 4,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:12:09.389Z"
+    },
+    {
+      "id": "att-rec-1797329513617-wehm2",
+      "sessionId": "att-ses-1797329513617-u6f3",
+      "studentId": "stu-1a-6",
+      "studentName": "Qodirova Mohinur",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 4,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:12:09.389Z"
+    },
+    {
+      "id": "att-rec-1797329513617-zqxgs",
+      "sessionId": "att-ses-1797329513617-u6f3",
+      "studentId": "stu-1a-7",
+      "studentName": "Rahimov Bekzod",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 4,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:12:09.389Z"
+    },
+    {
+      "id": "att-rec-1797329513617-3124m",
+      "sessionId": "att-ses-1797329513617-u6f3",
+      "studentId": "stu-1a-2",
+      "studentName": "Tursunova Madina",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 4,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:12:09.389Z"
+    },
+    {
+      "id": "att-rec-1797329513617-l0iqq",
+      "sessionId": "att-ses-1797329513617-u6f3",
+      "studentId": "stu-1a-4",
+      "studentName": "Xolmatova Dilnoza",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 4,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:12:09.389Z"
+    },
+    {
+      "id": "att-rec-1797329513617-2iye9",
+      "sessionId": "att-ses-1797329513617-u6f3",
+      "studentId": "stu-1a-5",
+      "studentName": "Yuldashev Sardorbek",
+      "className": "1A",
+      "sessionDate": "2026-12-15",
+      "lessonNumber": 4,
+      "status": "present",
+      "markedBy": "usr-sadmin-1797328063883-hsv1",
+      "markedByName": "Shuhratjon Karimjonov",
+      "updatedAt": "2026-12-15T10:12:09.389Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud-1797329529395-eowoe",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "ATTENDANCE_UPDATE",
+      "entityType": "attendance_session",
+      "entityId": "att-ses-1797329513617-u6f3",
+      "details": "1A sinfi (2026-12-15, 4-dars) davomati tahrirlandi (1 ta o‘zgarish)",
+      "metadata": {
+        "className": "1A",
+        "sessionDate": "2026-12-15",
+        "lessonNumber": 4,
+        "changesCount": 1
+      },
+      "createdAt": "2026-12-15T10:12:09.395Z"
+    },
+    {
+      "id": "aud-1797329513621-04yvk",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "ATTENDANCE_CREATE",
+      "entityType": "attendance_session",
+      "entityId": "att-ses-1797329513617-u6f3",
+      "details": "1A sinfi (2026-12-15, 4-dars) davomati kiritildi (8 o‘quvchi)",
+      "metadata": {
+        "className": "1A",
+        "sessionDate": "2026-12-15",
+        "lessonNumber": 4
+      },
+      "createdAt": "2026-12-15T10:11:53.621Z"
+    },
+    {
+      "id": "aud-1797329499784-3zehn",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "ATTENDANCE_UPDATE",
+      "entityType": "attendance_session",
+      "entityId": "att-ses-1797329422144-hjmt",
+      "details": "1A sinfi (2026-12-15, 1-dars) davomati tahrirlandi (3 ta o‘zgarish)",
+      "metadata": {
+        "className": "1A",
+        "sessionDate": "2026-12-15",
+        "lessonNumber": 1,
+        "changesCount": 3
+      },
+      "createdAt": "2026-12-15T10:11:39.784Z"
+    },
+    {
+      "id": "aud-1797329477296-hv6yz",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "ATTENDANCE_CREATE",
+      "entityType": "attendance_session",
+      "entityId": "att-ses-1797329477293-y39a",
+      "details": "3A sinfi (2026-12-15, 1-dars) davomati kiritildi (8 o‘quvchi)",
+      "metadata": {
+        "className": "3A",
+        "sessionDate": "2026-12-15",
+        "lessonNumber": 1
+      },
+      "createdAt": "2026-12-15T10:11:17.296Z"
+    },
+    {
+      "id": "aud-1797329470795-kbcsa",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "ATTENDANCE_UPDATE",
+      "entityType": "attendance_session",
+      "entityId": "att-ses-1797329449717-s7gq",
+      "details": "8B sinfi (2026-12-15, 1-dars) davomati tahrirlandi (0 ta o‘zgarish)",
+      "metadata": {
+        "className": "8B",
+        "sessionDate": "2026-12-15",
+        "lessonNumber": 1,
+        "changesCount": 0
+      },
+      "createdAt": "2026-12-15T10:11:10.795Z"
+    },
+    {
+      "id": "aud-1797329464219-j4q6m",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "ATTENDANCE_CREATE",
+      "entityType": "attendance_session",
+      "entityId": "att-ses-1797329464216-9yi2",
+      "details": "9B sinfi (2026-12-15, 1-dars) davomati kiritildi (8 o‘quvchi)",
+      "metadata": {
+        "className": "9B",
+        "sessionDate": "2026-12-15",
+        "lessonNumber": 1
+      },
+      "createdAt": "2026-12-15T10:11:04.219Z"
+    },
+    {
+      "id": "aud-1797329456982-b0j3v",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "ATTENDANCE_CREATE",
+      "entityType": "attendance_session",
+      "entityId": "att-ses-1797329456979-bpg8",
+      "details": "10A sinfi (2026-12-15, 1-dars) davomati kiritildi (8 o‘quvchi)",
+      "metadata": {
+        "className": "10A",
+        "sessionDate": "2026-12-15",
+        "lessonNumber": 1
+      },
+      "createdAt": "2026-12-15T10:10:56.982Z"
+    },
+    {
+      "id": "aud-1797329449720-0og45",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "ATTENDANCE_CREATE",
+      "entityType": "attendance_session",
+      "entityId": "att-ses-1797329449717-s7gq",
+      "details": "8B sinfi (2026-12-15, 1-dars) davomati kiritildi (8 o‘quvchi)",
+      "metadata": {
+        "className": "8B",
+        "sessionDate": "2026-12-15",
+        "lessonNumber": 1
+      },
+      "createdAt": "2026-12-15T10:10:49.720Z"
+    },
+    {
+      "id": "aud-1797329440972-nvona",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "ATTENDANCE_CREATE",
+      "entityType": "attendance_session",
+      "entityId": "att-ses-1797329440969-6abs",
+      "details": "9A sinfi (2026-12-15, 1-dars) davomati kiritildi (8 o‘quvchi)",
+      "metadata": {
+        "className": "9A",
+        "sessionDate": "2026-12-15",
+        "lessonNumber": 1
+      },
+      "createdAt": "2026-12-15T10:10:40.972Z"
+    },
+    {
+      "id": "aud-1797329422147-s4oo6",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "ATTENDANCE_CREATE",
+      "entityType": "attendance_session",
+      "entityId": "att-ses-1797329422144-hjmt",
+      "details": "1A sinfi (2026-12-15, 1-dars) davomati kiritildi (8 o‘quvchi)",
+      "metadata": {
+        "className": "1A",
+        "sessionDate": "2026-12-15",
+        "lessonNumber": 1
+      },
+      "createdAt": "2026-12-15T10:10:22.147Z"
+    },
+    {
+      "id": "aud-1797329398844-fvmqv",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "usr-sadmin-1797328063883-hsv1",
+      "details": "Tizimga muvaffaqiyatli kirildi (super_admin)",
+      "createdAt": "2026-12-15T10:09:58.845Z"
+    },
+    {
+      "id": "aud-1797328123613-dckvz",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "ADMIN_CREATE",
+      "entityType": "user",
+      "entityId": "usr-adm-1797328123609-9qhd",
+      "details": "Yangi admin yaratildi: Abdullayev Anvarjon (@anvarjon_43)",
+      "createdAt": "2026-12-15T09:48:43.613Z"
+    },
+    {
+      "id": "aud-1797328079583-ijsc3",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "ROLE_CHANGE",
+      "entityType": "user",
+      "entityId": "usr-admin-1",
+      "details": "@ShuhratjonDEV roli \"teacher\" -> \"admin\" ga o‘zgartirildi",
+      "metadata": {
+        "prevRole": "teacher",
+        "nextRole": "admin"
+      },
+      "createdAt": "2026-12-15T09:47:59.583Z"
+    },
+    {
+      "id": "aud-1797328075397-iz55d",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "ADMIN_REVOKE",
+      "entityType": "user",
+      "entityId": "usr-admin-1",
+      "details": "@ShuhratjonDEV administrator vakolati bekor qilindi (yangi rol: teacher)",
+      "createdAt": "2026-12-15T09:47:55.397Z"
+    },
+    {
+      "id": "aud-1797328063888-xbxpk",
+      "actorId": "usr-sadmin-1797328063883-hsv1",
+      "actorUsername": "shuhratjon_01",
+      "actorRole": "super_admin",
+      "action": "SUPER_ADMIN_BOOTSTRAP",
+      "entityType": "user",
+      "entityId": "usr-sadmin-1797328063883-hsv1",
+      "details": "Bir martalik Super Admin bootstrap muvaffaqiyatli yakunlandi (@shuhratjon_01)",
+      "createdAt": "2026-12-15T09:47:43.888Z"
+    },
+    {
+      "id": "aud-1797328045555-qeb4w",
+      "actorId": "usr-admin-1",
+      "actorUsername": "ShuhratjonDEV",
+      "actorRole": "admin",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "usr-admin-1",
+      "details": "Tizimga muvaffaqiyatli kirildi (admin)",
+      "createdAt": "2026-12-15T09:47:25.555Z"
+    },
+    {
+      "id": "aud-1796121104580-2dm7p",
+      "actorId": "usr-admin-1",
+      "actorUsername": "ShuhratjonDEV",
+      "actorRole": "admin",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "usr-admin-1",
+      "details": "Tizimga muvaffaqiyatli kirildi (admin)",
+      "createdAt": "2026-12-01T10:31:44.580Z"
+    },
+    {
+      "id": "aud-1796121037059-3uxok",
+      "actorId": "usr-admin-1",
+      "actorUsername": "ShuhratjonDEV",
+      "actorRole": "admin",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "usr-admin-1",
+      "details": "Tizimga muvaffaqiyatli kirildi (admin)",
+      "createdAt": "2026-12-01T10:30:37.059Z"
+    },
+    {
+      "id": "aud-1796120957644-4y5je",
+      "actorId": "usr-admin-1",
+      "actorUsername": "ShuhratjonDEV",
+      "actorRole": "admin",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "usr-admin-1",
+      "details": "Tizimga muvaffaqiyatli kirildi (admin)",
+      "createdAt": "2026-12-01T10:29:17.644Z"
+    },
+    {
+      "id": "aud-1796120956154-0rppl",
+      "actorId": "usr-admin-1",
+      "actorUsername": "ShuhratjonDEV",
+      "actorRole": "admin",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "usr-admin-1",
+      "details": "Tizimga muvaffaqiyatli kirildi (admin)",
+      "createdAt": "2026-12-01T10:29:16.154Z"
+    }
+  ],
+  "bootstrapState": {
+    "isBootstrapped": true,
+    "bootstrappedUserId": "usr-sadmin-1797328063883-hsv1",
+    "bootstrappedUsername": "shuhratjon_01",
+    "bootstrappedAt": "2026-12-15T09:47:43.884Z"
+  },
+  "systemSettings": {
+    "attendanceEditWindowHours": 48,
+    "allowTeacherReportEditPendingOnly": true,
+    "smartAttendanceEnabled": true,
+    "academicYear": "2026-2027",
+    "currentTerm": 1,
+    "updatedAt": "2026-12-01T10:28:36.974Z",
+    "updatedBy": "system"
+  }
 }

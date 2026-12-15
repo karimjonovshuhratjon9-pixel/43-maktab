@@ -13,7 +13,6 @@ import {
   FileBarChart2,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
-import { useDemo } from '../../context/DemoContext.tsx';
 import { NewsArticle, SchoolPulseData, SmartReport } from '../../types/index.ts';
 
 interface DashboardPageProps {
@@ -23,7 +22,6 @@ interface DashboardPageProps {
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({ navigate, openLoginModal }) => {
   const { user, isSuperAdmin, isAdmin, isTeacher, isAuthenticated, authFetch } = useAuth();
-  const { isDemoMode, demoUser, demoPulse, demoReports } = useDemo();
 
   const [pulse, setPulse] = useState<SchoolPulseData | null>(null);
   const [news, setNews] = useState<NewsArticle[]>([]);
@@ -31,17 +29,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ navigate, openLogi
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (isDemoMode) {
-      setPulse(demoPulse);
-      setReports(demoReports);
-      fetch('/api/news')
-        .then((r) => (r.ok ? r.json() : []))
-        .then((n) => Array.isArray(n) && setNews(n.slice(0, 4)))
-        .catch(() => {})
-        .finally(() => setLoading(false));
-      return;
-    }
-
     setLoading(true);
     Promise.all([
       fetch('/api/pulse').then((r) => (r.ok ? r.json() : null)),
@@ -55,19 +42,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ navigate, openLogi
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, [isDemoMode, isAuthenticated, demoPulse, demoReports, authFetch]);
+  }, [isAuthenticated, authFetch]);
 
-  const activeUser = isDemoMode ? demoUser : user;
-  const greetingRole = isDemoMode
-    ? 'Musobaqa hakami uchun interaktiv ko‘rgazma rejimi'
-    : isSuperAdmin
+  const greetingRole = isSuperAdmin
     ? 'Super Admin boshqaruv markazi va tizim xavfsizligi'
     : isAdmin
     ? 'Maktab ma’muriyati boshqaruv va monitoring markazi'
     : isTeacher
     ? 'O‘qituvchi ish maydoni · Smart Davomat va hisobotlar'
     : isAuthenticated
-    ? `${activeUser?.className ? `${activeUser.className}-sinf o‘quvchisi` : 'O‘quvchi'} shaxsiy raqamli ish maydoni`
+    ? `${user?.className ? `${user.className}-sinf o‘quvchisi` : 'O‘quvchi'} shaxsiy raqamli ish maydoni`
     : '43-Maktab raqamli xizmatlari va ta’lim ekotizimi';
 
   const stats = pulse?.overview;
@@ -79,10 +63,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ navigate, openLogi
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="text-xs font-mono uppercase tracking-widest text-cyan-400">
-              {isDemoMode ? 'DEMO REJIM · NAMUNAVIY KO‘RSATKICHLAR' : '43-MAKTAB DIGITAL ECOSYSTEM'}
+              43-MAKTAB DIGITAL ECOSYSTEM
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Xush kelibsiz{activeUser ? `, ${activeUser.fullName}` : ''}!
+              Xush kelibsiz{user ? `, ${user.fullName}` : ''}!
             </h1>
             <p className="text-sm text-slate-300 leading-relaxed">{greetingRole}</p>
           </div>
@@ -104,7 +88,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ navigate, openLogi
               <AlertTriangle className="w-4 h-4 text-amber-400" />
               <span>Smart Report</span>
             </button>
-            {!isAuthenticated && !isDemoMode && (
+            {!isAuthenticated && (
               <button
                 type="button"
                 onClick={openLoginModal}
@@ -118,7 +102,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ navigate, openLogi
         </div>
       </section>
 
-      {/* School Pulse & IT/AI KPI Strip */}
+      {/* School Pulse & AI/Report KPI Strip */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="glass-card rounded-2xl p-4 sm:p-5">
           <div className="flex items-center justify-between text-xs text-slate-400">
@@ -161,7 +145,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ navigate, openLogi
 
         <div className="glass-card rounded-2xl p-4 sm:p-5">
           <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>IT / AI va Murojaatlar</span>
+            <span>AI va Murojaatlar</span>
             <Cpu className="w-4 h-4 text-violet-400" />
           </div>
           <div className="mt-2 text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
@@ -186,7 +170,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ navigate, openLogi
             </div>
             <h3 className="text-sm font-bold text-white">43 AI Assistant</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Darslar, IT, dasturlash va maktab loyihalari bo‘yicha aqlli suhbat.
+              Barcha maktab fanlari, uy vazifalari va olimpiadalarga tayyorgarlik bo‘yicha aqlli suhbat.
             </p>
           </div>
           <ArrowUpRight className="w-4 h-4 text-slate-400 shrink-0" />
@@ -203,7 +187,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ navigate, openLogi
             </div>
             <h3 className="text-sm font-bold text-white">Digital Library</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              IT, AI, informatika va fanlar bo‘yicha elektron qo‘llanmalar katalogi.
+              Matematika, adabiyot, tarix, tabiiy fanlar va darsliklar bo‘yicha elektron qo‘llanmalar katalogi.
             </p>
           </div>
           <ArrowUpRight className="w-4 h-4 text-slate-400 shrink-0" />
@@ -322,7 +306,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ navigate, openLogi
             </button>
           </div>
 
-          {!isAuthenticated && !isDemoMode ? (
+          {!isAuthenticated ? (
             <div className="py-6 px-4 text-center space-y-3 rounded-xl bg-white/[0.02] border border-dashed border-white/10">
               <p className="text-xs text-slate-400">
                 Texnik muammo yoki taklif yuborish va holatini kuzatish uchun tizimga kiring.

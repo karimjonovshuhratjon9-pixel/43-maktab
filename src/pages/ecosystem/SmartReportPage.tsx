@@ -11,7 +11,6 @@ import {
   Filter,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
-import { useDemo } from '../../context/DemoContext.tsx';
 import { SmartReport, SmartReportCategory, SmartReportStatus } from '../../types/index.ts';
 
 const CATEGORIES: SmartReportCategory[] = [
@@ -32,7 +31,6 @@ const STATUSES: SmartReportStatus[] = [
 
 export const SmartReportPage: React.FC<{ openLoginModal: () => void }> = ({ openLoginModal }) => {
   const { isAuthenticated, isAdmin, authFetch } = useAuth();
-  const { isDemoMode, demoReports, addDemoReport } = useDemo();
 
   const [reports, setReports] = useState<SmartReport[]>([]);
   const [loading, setLoading] = useState(true);
@@ -51,11 +49,6 @@ export const SmartReportPage: React.FC<{ openLoginModal: () => void }> = ({ open
   const [error, setError] = useState<string | null>(null);
 
   const fetchReports = () => {
-    if (isDemoMode) {
-      setReports(demoReports);
-      setLoading(false);
-      return;
-    }
     if (!isAuthenticated) {
       setReports([]);
       setLoading(false);
@@ -73,10 +66,9 @@ export const SmartReportPage: React.FC<{ openLoginModal: () => void }> = ({ open
 
   useEffect(() => {
     fetchReports();
-  }, [isAuthenticated, isDemoMode, demoReports]);
+  }, [isAuthenticated]);
 
   const handleImageUpload = async (file: File) => {
-    if (isDemoMode) return;
     setUploading(true);
     setError(null);
     try {
@@ -99,16 +91,6 @@ export const SmartReportPage: React.FC<{ openLoginModal: () => void }> = ({ open
   const handleCreateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-
-    if (isDemoMode) {
-      addDemoReport({ title, category, location, description, imageUrl: imageUrl || undefined });
-      setShowForm(false);
-      setTitle('');
-      setLocation('');
-      setDescription('');
-      setImageUrl('');
-      return;
-    }
 
     setSubmitting(true);
     try {
@@ -133,7 +115,7 @@ export const SmartReportPage: React.FC<{ openLoginModal: () => void }> = ({ open
   };
 
   const handleAdminStatusUpdate = async (id: string, status: SmartReportStatus, adminComment: string) => {
-    if (isDemoMode || !isAdmin) return;
+    if (!isAdmin) return;
     const res = await authFetch(`/api/reports/${id}/status`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -152,7 +134,7 @@ export const SmartReportPage: React.FC<{ openLoginModal: () => void }> = ({ open
     return true;
   });
 
-  if (!isAuthenticated && !isDemoMode) {
+  if (!isAuthenticated) {
     return (
       <div className="glass-panel rounded-3xl p-8 text-center max-w-xl mx-auto space-y-4 my-8">
         <AlertTriangle className="w-10 h-10 text-amber-400 mx-auto" />
@@ -183,7 +165,7 @@ export const SmartReportPage: React.FC<{ openLoginModal: () => void }> = ({ open
             <span>Smart School Report</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            {isAdmin && !isDemoMode
+            {isAdmin
               ? 'Barcha o‘quvchilar murojaatlarini boshqarish va bajarilish statusini yangilash.'
               : 'Maktab hududidagi muammolarni surat va joylashuv bilan yuboring va natijasini kuzating.'}
           </p>
@@ -281,24 +263,22 @@ export const SmartReportPage: React.FC<{ openLoginModal: () => void }> = ({ open
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-white/10 text-white"
               />
             </div>
-            {!isDemoMode && (
-              <div>
-                <label className="block text-slate-300 font-semibold mb-1">Surat biriktirish (ixtiyoriy)</label>
-                <label className="flex items-center justify-center gap-2 w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-dashed border-white/20 text-slate-300 hover:border-cyan-400 cursor-pointer">
-                  <Upload className="w-4 h-4 text-cyan-400" />
-                  <span>{uploading ? 'Yuklanmoqda...' : imageUrl ? 'Surat yuklandi' : 'Rasm tanlash (JPG/PNG)'}</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) handleImageUpload(file);
-                    }}
-                  />
-                </label>
-              </div>
-            )}
+            <div>
+              <label className="block text-slate-300 font-semibold mb-1">Surat biriktirish (ixtiyoriy)</label>
+              <label className="flex items-center justify-center gap-2 w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-dashed border-white/20 text-slate-300 hover:border-cyan-400 cursor-pointer">
+                <Upload className="w-4 h-4 text-cyan-400" />
+                <span>{uploading ? 'Yuklanmoqda...' : imageUrl ? 'Surat yuklandi' : 'Rasm tanlash (JPG/PNG)'}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) handleImageUpload(file);
+                  }}
+                />
+              </label>
+            </div>
           </div>
 
           <div className="text-xs">
@@ -441,7 +421,7 @@ export const SmartReportPage: React.FC<{ openLoginModal: () => void }> = ({ open
             </div>
 
             {/* Admin Inline Status Control */}
-            {isAdmin && !isDemoMode && (
+            {isAdmin && (
               <div className="pt-3 border-t border-white/10 space-y-2">
                 <div className="font-bold text-amber-300">Admin holatni yangilash</div>
                 <div className="flex flex-wrap gap-2">

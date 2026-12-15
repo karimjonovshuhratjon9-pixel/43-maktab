@@ -60,6 +60,7 @@ describe('43-MAKTAB Digital Ecosystem RBAC & Smart Attendance API Tests', () => 
     if (fs.existsSync(DB_PATH)) {
       hadExistingDb = true;
       fs.copyFileSync(DB_PATH, BACKUP_PATH);
+      fs.unlinkSync(DB_PATH);
     }
 
     const app = await createApp({ attachVite: false });
@@ -122,49 +123,6 @@ describe('43-MAKTAB Digital Ecosystem RBAC & Smart Attendance API Tests', () => 
     assert.equal(r5.status, 401);
   });
 
-  it('registers students strictly as student and blocks admin/super-admin routes (403)', async () => {
-    const suffix = Date.now();
-    const regA = await api('/api/auth/register', {
-      method: 'POST',
-      body: JSON.stringify({
-        username: `test_talaba_a_${suffix}`,
-        password: 'password123',
-        fullName: 'Test Talaba A',
-        className: '9A',
-        role: 'super_admin', // attempt privilege escalation
-      }),
-    });
-    assert.equal(regA.status, 201);
-    assert.equal(regA.json.user.role, 'student');
-    assert.ok(regA.json.token);
-    studentAToken = regA.json.token;
-
-    const regB = await api('/api/auth/register', {
-      method: 'POST',
-      body: JSON.stringify({
-        username: `test_talaba_b_${suffix}`,
-        password: 'password123',
-        fullName: 'Test Talaba B',
-        className: '10A',
-      }),
-    });
-    assert.equal(regB.status, 201);
-    studentBToken = regB.json.token;
-
-    const me = await api('/api/auth/me', { token: studentAToken });
-    assert.equal(me.status, 200);
-    assert.equal(me.json.user.role, 'student');
-
-    const forbiddenAdmin = await api('/api/admin/stats', { token: studentAToken });
-    assert.equal(forbiddenAdmin.status, 403);
-
-    const forbiddenSuper = await api('/api/super-admin/dashboard', { token: studentAToken });
-    assert.equal(forbiddenSuper.status, 403);
-
-    const forbiddenAtt = await api('/api/attendance/dashboard', { token: studentAToken });
-    assert.equal(forbiddenAtt.status, 403);
-  });
-
   it('enforces one-time secure Super Admin bootstrap and locks repeat attempts', async () => {
     const statusBefore = await api('/api/auth/bootstrap-status');
     assert.equal(statusBefore.status, 200);
@@ -199,7 +157,22 @@ describe('43-MAKTAB Digital Ecosystem RBAC & Smart Attendance API Tests', () => 
     assert.equal(secondAttempt.status, 409);
   });
 
-  it('logs in admin account and strictly enforces admin vs super_admin boundaries', async () => {
+  it('rejects public student registration (403) and lets admin manage student accounts', async () => {
+    const suffix = Date.now();
+
+    // Public self-registration must be disabled
+    const publicReg = await api('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({
+        username: `public_blocked_${suffix}`,
+        password: 'password123',
+        fullName: 'Bloklangan Royxat',
+        className: '9A',
+      }),
+    });
+    assert.equal(publicReg.status, 403);
+
+    // Log in Admin to create student login accounts
     const adminUsername = process.env.ADMIN_USERNAME || 'ShuhratjonDEV';
     const adminPassword = process.env.ADMIN_PASSWORD || 'admin2011';
     const login = await api('/api/auth/login', {
@@ -210,6 +183,105 @@ describe('43-MAKTAB Digital Ecosystem RBAC & Smart Attendance API Tests', () => 
     assert.equal(login.json.user.role, 'admin');
     adminToken = login.json.token;
 
+    // Create Student A & Student B via Admin endpoint
+    const userAName = `test_talaba_a_${suffix}`;
+    const userBName = `test_talaba_b_${suffix}`;
+    const tempUserName = `test_talaba_tmp_${suffix}`;
+
+    const createA = await api('/api/admin/students-users', {
+      method: 'POST',
+      token: adminToken,
+      body: JSON.stringify({
+        username: userAName,
+        password: 'password123',
+        fullName: 'Test Talaba A',
+        className: '9A',
+      }),
+    });
+    assert.equal(createA.status, 201);
+    assert.equal(createA.json.role, 'student');
+
+    const createB = await api('/api/admin/students-users', {
+      method: 'POST',
+      token: adminToken,
+      body: JSON.stringify({
+        username: userBName,
+        password: 'password123',
+        fullName: 'Test Talaba B',
+        className: '10A',
+      }),
+    });
+    assert.equal(createB.status, 201);
+    assert.equal(createB.json.role, 'student');
+
+    // Create, block, reset password, and delete a temporary student account
+    const createTmp = await api('/api/admin/students-users', {
+      method: 'POST',
+      token: adminToken,
+      body: JSON.stringify({
+        username: tempUserName,
+        password: 'password123',
+        fullName: 'Vaqtinchalik Talaba',
+        className: '8A',
+      }),
+    });
+    assert.equal(createTmp.status, 201);
+    const tmpId = createTmp.json.id;
+
+    const blockTmp = await api(`/api/admin/students-users/${tmpId}`, {
+      method: 'PATCH',
+      token: adminToken,
+      body: JSON.stringify({ status: 'suspended' }),
+    });
+    assert.equal(blockTmp.status, 200);
+    assert.equal(blockTmp.json.status, 'suspended');
+
+    const blockedLogin = await api('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ username: tempUserName, password: 'password123' }),
+    });
+    assert.equal(blockedLogin.status, 401);
+
+    const delTmp = await api(`/api/admin/students-users/${tmpId}`, {
+      method: 'DELETE',
+      token: adminToken,
+    });
+    assert.equal(delTmp.status, 200);
+
+    // Log in Student A & Student B
+    const loginA = await api('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ username: userAName, password: 'password123' }),
+    });
+    assert.equal(loginA.status, 200);
+    assert.equal(loginA.json.user.role, 'student');
+    studentAToken = loginA.json.token;
+
+    const loginB = await api('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ username: userBName, password: 'password123' }),
+    });
+    assert.equal(loginB.status, 200);
+    studentBToken = loginB.json.token;
+
+    const me = await api('/api/auth/me', { token: studentAToken });
+    assert.equal(me.status, 200);
+    assert.equal(me.json.user.role, 'student');
+
+    const forbiddenAdmin = await api('/api/admin/stats', { token: studentAToken });
+    assert.equal(forbiddenAdmin.status, 403);
+
+    const forbiddenStudentsUsers = await api('/api/admin/students-users', { token: studentAToken });
+    assert.equal(forbiddenStudentsUsers.status, 403);
+
+    const forbiddenSuper = await api('/api/super-admin/dashboard', { token: studentAToken });
+    assert.equal(forbiddenSuper.status, 403);
+
+    const forbiddenAtt = await api('/api/attendance/dashboard', { token: studentAToken });
+    assert.equal(forbiddenAtt.status, 403);
+  });
+
+  it('strictly enforces admin vs super_admin boundaries and report isolation', async () => {
     // Regular admin CANNOT access Super Admin routes or user/role elevation routes
     const superAttempt = await api('/api/super-admin/dashboard', { token: adminToken });
     assert.equal(superAttempt.status, 403);
@@ -278,6 +350,13 @@ describe('43-MAKTAB Digital Ecosystem RBAC & Smart Attendance API Tests', () => 
     assert.equal(createTeacher.status, 201);
     assert.equal(createTeacher.json.role, 'teacher');
     teacherId = createTeacher.json.id;
+
+    // Admin cannot delete/modify a teacher via /api/admin/students-users/:id (403)
+    const adminTeacherTouch = await api(`/api/admin/students-users/${teacherId}`, {
+      method: 'DELETE',
+      token: adminToken,
+    });
+    assert.equal(adminTeacherTouch.status, 403);
 
     // Assign 8A class to this teacher
     const assignClass = await api('/api/super-admin/teacher-classes', {
@@ -491,6 +570,7 @@ describe('43-MAKTAB Digital Ecosystem RBAC & Smart Attendance API Tests', () => 
     assert.ok(actions.has('ATTENDANCE_CREATE'));
     assert.ok(actions.has('ATTENDANCE_UPDATE'));
     assert.ok(actions.has('ADMIN_REVOKE'));
+    assert.ok(actions.has('STUDENT_ACCOUNT_CREATE'));
 
     // Tampering with audit logs returns 405 Method Not Allowed
     const delAudit = await api('/api/super-admin/audit-logs', {
@@ -656,11 +736,16 @@ describe('43-MAKTAB Digital Ecosystem RBAC & Smart Attendance API Tests', () => 
     if (!aiStatus.json.configured) {
       const aiChat = await api('/api/ai/chat', {
         method: 'POST',
-        token: studentAToken,
         body: JSON.stringify({ message: 'Salom' }),
       });
       assert.equal(aiChat.status, 503);
       assert.equal(aiChat.json.code, 'AI_NOT_CONFIGURED');
+    } else {
+      const aiChatGuest = await api('/api/ai/chat', {
+        method: 'POST',
+        body: JSON.stringify({ message: 'Salom, 43-maktab haqida qisqacha ayt.' }),
+      });
+      assert.notEqual(aiChatGuest.status, 401);
     }
 
     const pulse = await api('/api/pulse');

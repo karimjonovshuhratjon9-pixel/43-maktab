@@ -100,9 +100,9 @@ export const GalleryPage: React.FC = () => {
       )}
 
       {activePhoto && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="fixed inset-0 bg-[#040814]/90 backdrop-blur-md" onClick={() => setActivePhoto(null)} />
-          <div className="relative max-w-4xl w-full glass-panel rounded-3xl overflow-hidden z-10 shadow-2xl">
+          <div className="relative max-w-4xl w-full glass-panel rounded-3xl overflow-hidden z-10 shadow-2xl my-auto">
             <button
               type="button"
               onClick={() => setActivePhoto(null)}

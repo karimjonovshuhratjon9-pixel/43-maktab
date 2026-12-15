@@ -1,15 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { FileBarChart2, Printer, ExternalLink, X, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
-import { useDemo } from '../../context/DemoContext.tsx';
 import { DigitalReport } from '../../types/index.ts';
 
-const REPORT_TYPES = ['Hammasi', 'IT faoliyati', 'AI faoliyati', 'Tadbirlar', 'Digital initiatives'];
+const REPORT_TYPES = ['Hammasi', "Ta'lim faoliyati", 'Maktab hayoti', 'Tadbirlar', 'Digital initiatives'];
 const PERIOD_TYPES = ['Hammasi', 'Oylik', 'Choraklik'];
 
 export const DigitalReportPage: React.FC = () => {
   const { authFetch } = useAuth();
-  const { isDemoMode, demoDigitalReports } = useDemo();
 
   const [reports, setReports] = useState<DigitalReport[]>([]);
   const [loading, setLoading] = useState(true);
@@ -18,11 +16,6 @@ export const DigitalReportPage: React.FC = () => {
   const [selected, setSelected] = useState<DigitalReport | null>(null);
 
   useEffect(() => {
-    if (isDemoMode) {
-      setReports(demoDigitalReports);
-      setLoading(false);
-      return;
-    }
     setLoading(true);
     authFetch('/api/digital-reports')
       .then((r) => (r.ok ? r.json() : []))
@@ -31,7 +24,7 @@ export const DigitalReportPage: React.FC = () => {
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, [isDemoMode, demoDigitalReports, authFetch]);
+  }, [authFetch]);
 
   const filtered = reports.filter((r) => {
     if (typeFilter !== 'Hammasi' && r.reportType !== typeFilter) return false;
@@ -44,14 +37,14 @@ export const DigitalReportPage: React.FC = () => {
       <div className="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="text-xs font-mono uppercase tracking-widest text-blue-400">
-            IT, AI VA RAQAMLI TASHABBUSLAR HISOBOTI
+            MAKTAB TA’LIM VA RIVOJLANISH HISOBOTI
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1 flex items-center gap-2.5">
             <FileBarChart2 className="w-7 h-7 text-blue-400" />
             <span>Digital Report</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Maktabning oylik va choraklik raqamli rivojlanish, IT va AI faoliyati bo‘yicha rasmiy hisobotlari.
+            Maktabning oylik va choraklik o‘quv-tarbiyaviy, ta’limiy va raqamli rivojlanish bo‘yicha rasmiy hisobotlari.
           </p>
         </div>
 

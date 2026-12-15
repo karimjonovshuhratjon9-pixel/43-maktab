@@ -192,9 +192,9 @@ export const VideosPage: React.FC = () => {
       )}
 
       {activeVideo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="fixed inset-0 bg-[#040814]/85 backdrop-blur-md" onClick={() => setActiveVideo(null)} />
-          <div className="relative max-w-3xl w-full glass-panel rounded-3xl p-6 text-white z-10 shadow-2xl space-y-4">
+          <div className="relative max-w-3xl w-full max-h-[90vh] overflow-y-auto my-auto glass-panel rounded-3xl p-6 text-white z-10 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <span
                 className={`px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider ${

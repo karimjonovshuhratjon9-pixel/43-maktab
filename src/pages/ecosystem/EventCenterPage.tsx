@@ -1,15 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { CalendarDays, MapPin, Clock, Users, CheckCircle2, LayoutGrid, Calendar, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
-import { useDemo } from '../../context/DemoContext.tsx';
 import { SchoolEvent } from '../../types/index.ts';
 import defaultEventImg from '../../assets/images/event_ai_hackathon_1796051936963.jpg';
 
-const CATEGORIES = ['Hammasi', 'IT', 'AI', 'Zakovat', "Ta'lim", 'Sport', 'Maktab tadbirlari', 'Boshqa'];
+const CATEGORIES = ['Hammasi', "Ta'lim", 'Zakovat', 'Sport', 'Maktab tadbirlari', 'Boshqa'];
 
 export const EventCenterPage: React.FC<{ openLoginModal: () => void }> = ({ openLoginModal }) => {
   const { isAuthenticated, authFetch } = useAuth();
-  const { isDemoMode, demoEvents, toggleDemoEventRegistration } = useDemo();
 
   const [events, setEvents] = useState<SchoolEvent[]>([]);
   const [loading, setLoading] = useState(true);
@@ -20,11 +18,6 @@ export const EventCenterPage: React.FC<{ openLoginModal: () => void }> = ({ open
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const loadEvents = () => {
-    if (isDemoMode) {
-      setEvents(demoEvents);
-      setLoading(false);
-      return;
-    }
     setLoading(true);
     authFetch('/api/events')
       .then((r) => (r.ok ? r.json() : []))
@@ -37,20 +30,9 @@ export const EventCenterPage: React.FC<{ openLoginModal: () => void }> = ({ open
 
   useEffect(() => {
     loadEvents();
-  }, [isDemoMode, isAuthenticated, demoEvents]);
+  }, [isAuthenticated]);
 
   const handleToggleRegistration = async (ev: SchoolEvent) => {
-    if (isDemoMode) {
-      toggleDemoEventRegistration(ev.id);
-      if (selectedEvent?.id === ev.id) {
-        setSelectedEvent({
-          ...ev,
-          isRegistered: !ev.isRegistered,
-          participantsCount: Math.max(0, (ev.participantsCount || 0) + (ev.isRegistered ? -1 : 1)),
-        });
-      }
-      return;
-    }
     if (!isAuthenticated) {
       openLoginModal();
       return;
@@ -105,7 +87,7 @@ export const EventCenterPage: React.FC<{ openLoginModal: () => void }> = ({ open
             <span>Event Center</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            IT hackathonlar, Zakovat o‘yinlari, ilmiy seminarlar va maktab tadbirlariga ro‘yxatdan o‘ting.
+            Fan olimpiadalari, Zakovat o‘yinlari, ma’naviy-ma’rifiy seminarlar, sport va maktab tadbirlariga ro‘yxatdan o‘ting.
           </p>
         </div>
 

@@ -132,9 +132,9 @@ export const AdminVoice: React.FC = () => {
       )}
 
       {selected && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="fixed inset-0 bg-[#040814]/80 backdrop-blur-md" onClick={() => setSelected(null)} />
-          <form onSubmit={handleSave} className="relative max-w-lg w-full glass-panel rounded-3xl p-6 z-10 space-y-4 text-xs">
+          <form onSubmit={handleSave} className="relative max-w-lg w-full glass-panel rounded-3xl p-6 z-10 space-y-4 my-auto text-xs">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <h3 className="text-base font-extrabold text-white">Taklifga rasmiy javob</h3>
               <button type="button" onClick={() => setSelected(null)} className="text-slate-400 hover:text-white">

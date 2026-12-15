@@ -2,25 +2,23 @@ import React, { useEffect, useState } from 'react';
 import {
   GraduationCap,
   ShieldCheck,
-  UserPlus,
   Eye,
   EyeOff,
   Lock,
   User as UserIcon,
   AlertCircle,
   CheckCircle2,
-  Sparkles,
   Calendar,
   ArrowRight,
   ArrowLeft,
   Crown,
   KeyRound,
+  Info,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
-import { useDemo } from '../context/DemoContext.tsx';
 import { UserRole } from '../types/index.ts';
 
-type AuthMode = 'select' | 'student-login' | 'student-register' | 'staff-login' | 'super-bootstrap';
+type AuthMode = 'select' | 'student-login' | 'staff-login' | 'super-bootstrap';
 
 const CLASS_LIST = [
   '1A', '1B', '1D', '2A', '2B', '2D', '3A', '3B', '4A', '4B',
@@ -29,20 +27,16 @@ const CLASS_LIST = [
 
 interface AuthCardProps {
   onSuccess: (role: UserRole, targetClass?: string) => void;
-  onDemoEnter: () => void;
   onClose?: () => void;
 }
 
-export const AuthCard: React.FC<AuthCardProps> = ({ onSuccess, onDemoEnter, onClose }) => {
-  const { login, register, bootstrapSuperAdmin } = useAuth();
-  const { enterDemoMode, exitDemoMode } = useDemo();
+export const AuthCard: React.FC<AuthCardProps> = ({ onSuccess, onClose }) => {
+  const { login, bootstrapSuperAdmin } = useAuth();
 
   const [mode, setMode] = useState<AuthMode>('select');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
-  const [className, setClassName] = useState('10A');
-  const [email, setEmail] = useState('');
   const [bootstrapSecret, setBootstrapSecret] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
@@ -84,46 +78,11 @@ export const AuthCard: React.FC<AuthCardProps> = ({ onSuccess, onDemoEnter, onCl
     setLoading(true);
     setError(null);
     try {
-      exitDemoMode();
       const user = await login(username.trim(), password, roleScope, rememberMe);
       onSuccess(user.role);
       onClose?.();
     } catch (err: any) {
       setError(err.message || "Kirishda xatolik yuz berdi. Ma'lumotlarni tekshiring.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleRegisterSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (fullName.trim().length < 2) {
-      setError("Ism va familiya kamida 2 belgidan iborat bo'lishi kerak.");
-      return;
-    }
-    if (!/^[a-zA-Z0-9_.-]{3,32}$/.test(username.trim())) {
-      setError("Login 3–32 ta lotin harfi, raqam yoki _ . - dan iborat bo'lishi kerak.");
-      return;
-    }
-    if (password.length < 6) {
-      setError("Parol kamida 6 ta belgidan iborat bo'lishi kerak.");
-      return;
-    }
-    setLoading(true);
-    setError(null);
-    try {
-      exitDemoMode();
-      const user = await register({
-        username: username.trim(),
-        password,
-        fullName: fullName.trim(),
-        className,
-        email: email.trim() || undefined,
-      });
-      onSuccess(user.role);
-      onClose?.();
-    } catch (err: any) {
-      setError(err.message || "Ro'yxatdan o'tishda xatolik yuz berdi.");
     } finally {
       setLoading(false);
     }
@@ -138,7 +97,6 @@ export const AuthCard: React.FC<AuthCardProps> = ({ onSuccess, onDemoEnter, onCl
     setLoading(true);
     setError(null);
     try {
-      exitDemoMode();
       const user = await bootstrapSuperAdmin({
         username: username.trim(),
         password,
@@ -153,12 +111,6 @@ export const AuthCard: React.FC<AuthCardProps> = ({ onSuccess, onDemoEnter, onCl
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleEnterDemo = () => {
-    enterDemoMode();
-    onDemoEnter();
-    onClose?.();
   };
 
   return (
@@ -181,7 +133,7 @@ export const AuthCard: React.FC<AuthCardProps> = ({ onSuccess, onDemoEnter, onCl
               Ekotizimga kirish
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              O‘quvchi, o‘qituvchi, maktab rahbariyati yoki Demo rejim sifatida davom eting.
+              O‘quvchi, o‘qituvchi yoki maktab rahbariyati hisobingiz bilan davom eting.
             </p>
           </div>
 
@@ -227,24 +179,11 @@ export const AuthCard: React.FC<AuthCardProps> = ({ onSuccess, onDemoEnter, onCl
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => resetForm('student-register')}
-              className="py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-bold text-slate-200 flex items-center justify-center gap-2 transition-all"
-            >
-              <UserPlus className="w-4 h-4 text-emerald-400" />
-              <span>Yangi o‘quvchi ro‘yxatdan o‘tishi</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleEnterDemo}
-              className="py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-xs font-bold text-white shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition-all"
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>Demo Rejim (Musobaqa)</span>
-            </button>
+          <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-slate-300 flex items-start gap-2.5">
+            <Info className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+            <span>
+              Yangi o‘quvchi hisoblari (login va parol) faqat maktab ma’muriyati (Admin) tomonidan yaratiladi va tarqatiladi.
+            </span>
           </div>
 
           {bootstrapAvailable && (
@@ -368,7 +307,7 @@ export const AuthCard: React.FC<AuthCardProps> = ({ onSuccess, onDemoEnter, onCl
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <label className="inline-flex items-center gap-2 text-slate-300 cursor-pointer select-none">
               <input
                 type="checkbox"
@@ -379,13 +318,9 @@ export const AuthCard: React.FC<AuthCardProps> = ({ onSuccess, onDemoEnter, onCl
               <span>Meni eslab qolish (7 kun)</span>
             </label>
             {mode === 'student-login' && (
-              <button
-                type="button"
-                onClick={() => resetForm('student-register')}
-                className="text-cyan-400 hover:text-cyan-300 font-semibold"
-              >
-                Ro‘yxatdan o‘tish
-              </button>
+              <span className="text-[11px] text-slate-400">
+                Login olish uchun maktab adminiga murojaat qiling
+              </span>
             )}
           </div>
 
@@ -487,118 +422,6 @@ export const AuthCard: React.FC<AuthCardProps> = ({ onSuccess, onDemoEnter, onCl
             className="w-full py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-60"
           >
             {loading ? 'Faollashtirilmoqda...' : 'Super Adminni faollashtirish'}
-          </button>
-        </form>
-      )}
-
-      {mode === 'student-register' && (
-        <form onSubmit={handleRegisterSubmit} className="space-y-4">
-          <div className="flex items-center gap-3 mb-1">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center justify-center">
-              <UserPlus className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-lg font-extrabold text-white">O‘quvchi ro‘yxatdan o‘tishi</h3>
-              <p className="text-xs text-slate-400">Raqamli ekotizim xizmatlari uchun shaxsiy hisob yarating</p>
-            </div>
-          </div>
-
-          {error && (
-            <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Ism va familiya *</label>
-              <input
-                type="text"
-                required
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="Masalan: Azizbek Aliyev"
-                className="w-full px-3.5 py-2.5 bg-[#080F24]/90 border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Sinfingiz</label>
-              <select
-                value={className}
-                onChange={(e) => setClassName(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#080F24]/90 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              >
-                {CLASS_LIST.map((cls) => (
-                  <option key={cls} value={cls}>
-                    {cls}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Login *</label>
-              <input
-                type="text"
-                required
-                autoComplete="username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="azizbek_10a"
-                className="w-full px-3.5 py-2.5 bg-[#080F24]/90 border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Email (ixtiyoriy)</label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="email@maktab.uz"
-                className="w-full px-3.5 py-2.5 bg-[#080F24]/90 border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Parol (kamida 6 belgi) *</label>
-            <div className="relative">
-              <input
-                type={showPassword ? 'text' : 'password'}
-                required
-                minLength={6}
-                autoComplete="new-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Yangi parol o‘ylab toping"
-                className="w-full pl-3.5 pr-10 py-2.5 bg-[#080F24]/90 border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 px-4 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
-          >
-            {loading ? (
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-            ) : (
-              <>
-                <UserPlus className="w-4 h-4" />
-                <span>Hisob yaratish</span>
-              </>
-            )}
           </button>
         </form>
       )}

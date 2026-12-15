@@ -1,24 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { BookOpen, Search, Download, Eye, ExternalLink, X, FileText } from 'lucide-react';
-import { useDemo } from '../../context/DemoContext.tsx';
 import { LibraryResource } from '../../types/index.ts';
 import libraryHeroImg from '../../assets/images/library_digital_hub_1796051937075.jpg';
 
 const CATEGORIES = [
   'Hammasi',
-  'IT',
-  'AI',
-  'Dasturlash',
-  'Informatika',
   'Fanlar',
   'Elektron kitoblar',
-  'Video darslar',
   "Qo'llanmalar",
+  'Video darslar',
+  'Informatika',
 ];
 
 export const DigitalLibraryPage: React.FC = () => {
-  const { isDemoMode, demoLibrary, incrementDemoDownload } = useDemo();
-
   const [resources, setResources] = useState<LibraryResource[]>([]);
   const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState('Hammasi');
@@ -27,11 +21,6 @@ export const DigitalLibraryPage: React.FC = () => {
   const [previewItem, setPreviewItem] = useState<LibraryResource | null>(null);
 
   const loadLibrary = () => {
-    if (isDemoMode) {
-      setResources(demoLibrary);
-      setLoading(false);
-      return;
-    }
     setLoading(true);
     fetch('/api/library')
       .then((r) => (r.ok ? r.json() : []))
@@ -44,19 +33,9 @@ export const DigitalLibraryPage: React.FC = () => {
 
   useEffect(() => {
     loadLibrary();
-  }, [isDemoMode, demoLibrary]);
+  }, []);
 
   const handleDownload = async (item: LibraryResource) => {
-    if (isDemoMode) {
-      incrementDemoDownload(item.id);
-      if (item.fileUrl || item.externalUrl) {
-        window.open(item.fileUrl || item.externalUrl, '_blank', 'noopener,noreferrer');
-      } else {
-        setPreviewItem(item);
-      }
-      return;
-    }
-
     try {
       const res = await fetch(`/api/library/${item.id}/download`, { method: 'POST' });
       if (res.ok) {
@@ -114,7 +93,7 @@ export const DigitalLibraryPage: React.FC = () => {
             <span>Digital Library</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
-            IT, sun’iy intellekt, dasturlash, informatika va umumta’lim fanlari bo‘yicha elektron qo‘llanmalar, maqolalar va o‘quv materiallari.
+            Umumta’lim fanlari, badiiy adabiyotlar, darsliklar va fan olimpiadalariga tayyorgarlik bo‘yicha elektron qo‘llanmalar hamda o‘quv materiallari.
           </p>
         </div>
         <div className="lg:col-span-4 h-40 lg:h-48 overflow-hidden">

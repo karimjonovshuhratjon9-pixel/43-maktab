@@ -96,7 +96,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   };
 
   return (
-    <div className="min-h-screen ecosystem-ambient text-slate-100 flex flex-col md:flex-row">
+    <div className="min-h-screen w-full overflow-x-clip ecosystem-ambient text-slate-100 flex flex-col md:flex-row">
       {/* Mobile Topbar */}
       <div className="no-print md:hidden flex items-center justify-between p-4 glass-panel border-b border-white/10 sticky top-0 z-40">
         <div className="flex items-center gap-2">
@@ -109,14 +109,23 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           type="button"
           onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
           className="p-2 rounded-lg bg-white/5 text-slate-200"
+          aria-label="Menyuni ochish"
         >
           {mobileSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
+      {/* Mobile Sidebar Backdrop */}
+      {mobileSidebarOpen && (
+        <div
+          className="no-print fixed inset-0 z-40 bg-[#040814]/80 backdrop-blur-sm md:hidden"
+          onClick={() => setMobileSidebarOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
       <aside
-        className={`no-print fixed inset-y-0 left-0 z-50 w-68 glass-panel border-r border-white/10 p-4 flex flex-col justify-between transition-transform duration-200 md:sticky md:top-0 md:h-screen md:translate-x-0 shrink-0 ${
+        className={`no-print fixed inset-y-0 left-0 z-50 w-64 glass-panel border-r border-white/10 p-4 flex flex-col justify-between transition-transform duration-200 md:sticky md:top-0 md:h-screen md:translate-x-0 shrink-0 ${
           mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >

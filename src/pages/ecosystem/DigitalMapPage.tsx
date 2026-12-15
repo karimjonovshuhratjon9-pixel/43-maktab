@@ -19,11 +19,11 @@ interface MapZone {
 const SCHOOL_ZONES: MapZone[] = [
   {
     id: 'it-lab',
-    name: 'IT va Informatika laboratoriyasi',
+    name: 'Informatika va raqamli ta’lim xonasi',
     category: 'IT & Media',
     floor: '2-qavat',
     roomCode: '204-xona',
-    description: 'Dasturlash, AI asoslari, robototexnika va musobaqalarga tayyorgarlik o‘tkaziladigan zamonaviy kompyuter xonasi.',
+    description: 'Informatika darslari, elektron testlar va raqamli ta’lim mashg‘ulotlari o‘tkaziladigan zamonaviy sinf xonasi.',
     capacity: '24 ta ish o‘rni',
     x: 40,
     y: 45,

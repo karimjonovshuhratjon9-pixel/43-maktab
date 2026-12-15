@@ -480,12 +480,12 @@ export const AdminSchedule: React.FC = () => {
 
       {/* SECTION 3: REPLACE / ARCHIVE DIALOG (Requirement #12) */}
       {showReplaceModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div 
             className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
             onClick={() => setShowReplaceModal(false)}
           />
-          <div className="relative max-w-lg w-full bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 text-white z-10 shadow-2xl space-y-6">
+          <div className="relative max-w-lg w-full max-h-[90vh] overflow-y-auto my-auto bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 text-white z-10 shadow-2xl space-y-6">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
                 <HelpCircle className="w-6 h-6" />
@@ -702,12 +702,12 @@ export const AdminSchedule: React.FC = () => {
 
       {/* LESSON MODAL (CREATE / EDIT) */}
       {showLessonModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div 
             className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
             onClick={() => setShowLessonModal(false)}
           />
-          <div className="relative max-w-md w-full bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 text-white z-10 shadow-2xl space-y-4">
+          <div className="relative max-w-md w-full max-h-[90vh] overflow-y-auto my-auto bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 text-white z-10 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <h3 className="font-extrabold text-base">
                 {editingLesson ? 'Darsni tahrirlash' : 'Yangi dars qo\'shish'}

@@ -246,6 +246,186 @@ router.delete('/students/:id', requireAdmin, (req: AuthenticatedRequest, res: Re
   }
 });
 
+// --- Student Login Accounts Management (Admin / Super Admin ONLY) ---
+router.get('/students-users', requireAdmin, (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const className = req.query.className ? sanitizeText(req.query.className, 12).toUpperCase() : '';
+    const search = (req.query.search as string | undefined)?.trim().toLowerCase() || '';
+    let list = dbService.listUsersSafe('student');
+    if (className && className !== 'HAMMASI') {
+      list = list.filter((u) => (u.className || '').toUpperCase() === className);
+    }
+    if (search) {
+      list = list.filter(
+        (u) =>
+          u.fullName.toLowerCase().includes(search) ||
+          u.username.toLowerCase().includes(search) ||
+          (u.className || '').toLowerCase().includes(search)
+      );
+    }
+    res.json(list);
+  } catch (err: any) {
+    res.status(500).json({ error: err.message || 'O‘quvchi hisoblarini olishda xatolik.' });
+  }
+});
+
+router.post('/students-users', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const { username, password, fullName, className, email, phone } = req.body || {};
+    const requestedRole = String(req.body?.role || 'student').toLowerCase();
+    if (requestedRole !== 'student') {
+      return res.status(403).json({
+        error: 'Ushbu bo‘lim orqali faqat o‘quvchi hisobini yaratish mumkin.',
+      });
+    }
+
+    const cleanUsername = sanitizeText(username, 32);
+    const cleanFullName = sanitizeText(fullName, 80);
+    const cleanClass = className ? sanitizeText(className, 12).toUpperCase() : '8A';
+
+    if (!/^[a-zA-Z0-9_.-]{3,32}$/.test(cleanUsername)) {
+      return res.status(400).json({ error: 'Login 3–32 ta lotin harfi, raqam yoki _ . - bo‘lishi kerak.' });
+    }
+    if (cleanFullName.length < 3 || !password || String(password).length < 6) {
+      return res.status(400).json({ error: 'Ism-familiya (3+ belgi) va parol (6+ belgi) kiritilishi shart.' });
+    }
+    if (dbService.findUserByUsername(cleanUsername)) {
+      return res.status(409).json({ error: 'Bu login allaqachon band.' });
+    }
+
+    const passwordHash = await bcrypt.hash(String(password), 10);
+    const created = dbService.createUser({
+      id: `usr-stu-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      username: cleanUsername,
+      passwordHash,
+      role: 'student',
+      status: 'active',
+      fullName: cleanFullName,
+      className: cleanClass,
+      email: email ? sanitizeText(email, 120) : undefined,
+      phone: phone ? sanitizeText(phone, 40) : undefined,
+      preferences: { compactSidebar: false, notificationsEnabled: true },
+      createdAt: new Date().toISOString(),
+    });
+
+    const existingRoster = dbService.getStudents(cleanClass);
+    if (!existingRoster.some((s) => s.fullName.toLowerCase() === cleanFullName.toLowerCase())) {
+      dbService.createStudent({
+        id: `stu-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+        fullName: cleanFullName,
+        className: cleanClass,
+        studentCode: `43M-${cleanClass}-${Date.now().toString().slice(-3)}`,
+        parentPhone: phone ? sanitizeText(phone, 30) : undefined,
+        status: 'active',
+        createdAt: new Date().toISOString(),
+      });
+    }
+
+    dbService.logAudit({
+      actorId: req.user!.userId,
+      actorUsername: req.user!.username,
+      actorRole: req.user!.role,
+      action: 'STUDENT_ACCOUNT_CREATE',
+      entityType: 'user',
+      entityId: created.id,
+      details: `Yangi o‘quvchi kirish hisobi yaratildi: ${cleanFullName} (@${cleanUsername}, ${cleanClass})`,
+    });
+
+    const { passwordHash: _, ...safe } = created;
+    res.status(201).json(safe);
+  } catch (err: any) {
+    res.status(500).json({ error: err.message || 'O‘quvchi hisobini yaratishda xatolik.' });
+  }
+});
+
+router.patch('/students-users/:id', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const target = dbService.findUserById(req.params.id);
+    if (!target) {
+      return res.status(404).json({ error: 'O‘quvchi hisobi topilmadi.' });
+    }
+    if (target.role !== 'student') {
+      return res.status(403).json({
+        error: 'Faqat o‘quvchi hisoblarini tahrirlashga ruxsat berilgan.',
+      });
+    }
+
+    const { status, className, fullName, password, phone } = req.body || {};
+    const updates: any = {};
+    const normalizedStatus = status === 'blocked' ? 'suspended' : status;
+    if (normalizedStatus === 'active' || normalizedStatus === 'suspended') {
+      updates.status = normalizedStatus;
+    }
+    if (className !== undefined) {
+      updates.className = sanitizeText(className, 12).toUpperCase();
+    }
+    if (fullName !== undefined) {
+      const cleanName = sanitizeText(fullName, 80);
+      if (cleanName.length < 3) {
+        return res.status(400).json({ error: 'Ism-familiya kamida 3 belgidan iborat bo‘lishi kerak.' });
+      }
+      updates.fullName = cleanName;
+    }
+    if (phone !== undefined) {
+      updates.phone = sanitizeText(phone, 40);
+    }
+
+    if (password !== undefined && String(password).trim() !== '') {
+      if (String(password).length < 6) {
+        return res.status(400).json({ error: 'Yangi parol kamida 6 belgidan iborat bo‘lishi kerak.' });
+      }
+      const newHash = await bcrypt.hash(String(password), 10);
+      dbService.updateUserPassword(target.id, newHash);
+    }
+
+    const updated = dbService.updateUserRoleAndStatus(target.id, updates);
+
+    dbService.logAudit({
+      actorId: req.user!.userId,
+      actorUsername: req.user!.username,
+      actorRole: req.user!.role,
+      action: 'STUDENT_ACCOUNT_UPDATE',
+      entityType: 'user',
+      entityId: target.id,
+      details: `O‘quvchi hisobi yangilandi: @${target.username}`,
+    });
+
+    res.json(updated);
+  } catch (err: any) {
+    res.status(500).json({ error: err.message || 'O‘quvchi hisobini yangilashda xatolik.' });
+  }
+});
+
+router.delete('/students-users/:id', requireAdmin, (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const target = dbService.findUserById(req.params.id);
+    if (!target) {
+      return res.status(404).json({ error: 'O‘quvchi hisobi topilmadi.' });
+    }
+    if (target.role !== 'student') {
+      return res.status(403).json({
+        error: 'Faqat o‘quvchi hisoblarini o‘chirishga ruxsat berilgan.',
+      });
+    }
+    const ok = dbService.deleteUser(target.id);
+    if (!ok) {
+      return res.status(404).json({ error: 'O‘quvchi hisobi topilmadi.' });
+    }
+    dbService.logAudit({
+      actorId: req.user!.userId,
+      actorUsername: req.user!.username,
+      actorRole: req.user!.role,
+      action: 'STUDENT_ACCOUNT_DELETE',
+      entityType: 'user',
+      entityId: target.id,
+      details: `O‘quvchi hisobi o‘chirildi: ${target.fullName} (@${target.username})`,
+    });
+    res.json({ success: true });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message || 'O‘quvchi hisobini o‘chirishda xatolik.' });
+  }
+});
+
 // Block admin from tampering with users/super_admin via generic admin endpoints
 router.all('/users*', requireAdmin, (req: AuthenticatedRequest, res: Response) => {
   if (req.user?.role !== 'super_admin') {

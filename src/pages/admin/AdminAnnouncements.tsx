@@ -273,9 +273,9 @@ export const AdminAnnouncements: React.FC = () => {
 
       {/* View Item Modal */}
       {viewingItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md" onClick={() => setViewingItem(null)} />
-          <div className="relative max-w-lg w-full bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 text-white z-10 shadow-2xl space-y-4">
+          <div className="relative max-w-lg w-full max-h-[90vh] overflow-y-auto my-auto bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 text-white z-10 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
                 {viewingItem.category || "Rasmiy e'lon"}
@@ -306,9 +306,9 @@ export const AdminAnnouncements: React.FC = () => {
 
       {/* Add / Edit Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md" onClick={() => setShowModal(false)} />
-          <div className="relative max-w-lg w-full bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 text-white z-10 shadow-2xl space-y-4">
+          <div className="relative max-w-lg w-full max-h-[90vh] overflow-y-auto my-auto bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 text-white z-10 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <h3 className="font-extrabold text-base">
                 {editingItem ? "E'lonni tahrirlash" : "Yangi e'lon joylashtirish"}

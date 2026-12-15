@@ -1,18 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { User as UserIcon, Lock, Save, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
-import { useDemo } from '../../context/DemoContext.tsx';
 
 export const ProfilePage: React.FC<{ openLoginModal: () => void }> = ({ openLoginModal }) => {
   const { user, isAuthenticated, updateProfile, authFetch } = useAuth();
-  const { isDemoMode, demoUser, demoEvents, demoReports, demoVoice } = useDemo();
 
-  const activeUser = isDemoMode ? demoUser : user;
-
-  const [fullName, setFullName] = useState(activeUser?.fullName || '');
-  const [className, setClassName] = useState(activeUser?.className || '');
-  const [email, setEmail] = useState(activeUser?.email || '');
-  const [bio, setBio] = useState(activeUser?.bio || '');
+  const [fullName, setFullName] = useState(user?.fullName || '');
+  const [className, setClassName] = useState(user?.className || '');
+  const [email, setEmail] = useState(user?.email || '');
+  const [bio, setBio] = useState(user?.bio || '');
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileMsg, setProfileMsg] = useState<string | null>(null);
   const [profileErr, setProfileErr] = useState<string | null>(null);
@@ -26,21 +22,13 @@ export const ProfilePage: React.FC<{ openLoginModal: () => void }> = ({ openLogi
   const [summary, setSummary] = useState({ reports: 0, events: 0, proposals: 0 });
 
   useEffect(() => {
-    setFullName(activeUser?.fullName || '');
-    setClassName(activeUser?.className || '');
-    setEmail(activeUser?.email || '');
-    setBio(activeUser?.bio || '');
-  }, [activeUser?.id]);
+    setFullName(user?.fullName || '');
+    setClassName(user?.className || '');
+    setEmail(user?.email || '');
+    setBio(user?.bio || '');
+  }, [user?.id, user?.fullName, user?.className, user?.email, user?.bio]);
 
   useEffect(() => {
-    if (isDemoMode) {
-      setSummary({
-        reports: demoReports.length,
-        events: demoEvents.filter((e) => e.isRegistered).length,
-        proposals: demoVoice.length,
-      });
-      return;
-    }
     if (!isAuthenticated) return;
     Promise.all([
       authFetch('/api/reports').then((r) => (r.ok ? r.json() : [])),
@@ -55,11 +43,10 @@ export const ProfilePage: React.FC<{ openLoginModal: () => void }> = ({ openLogi
         });
       })
       .catch(() => {});
-  }, [isAuthenticated, isDemoMode, user?.id]);
+  }, [isAuthenticated, user?.id, authFetch]);
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isDemoMode) return;
     setSavingProfile(true);
     setProfileMsg(null);
     setProfileErr(null);
@@ -75,7 +62,6 @@ export const ProfilePage: React.FC<{ openLoginModal: () => void }> = ({ openLogi
 
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isDemoMode) return;
     setSavingPwd(true);
     setPwdMsg(null);
     setPwdErr(null);
@@ -97,7 +83,7 @@ export const ProfilePage: React.FC<{ openLoginModal: () => void }> = ({ openLogi
     }
   };
 
-  if (!isAuthenticated && !isDemoMode) {
+  if (!isAuthenticated) {
     return (
       <div className="glass-panel rounded-3xl p-8 text-center max-w-lg mx-auto space-y-4 my-8">
         <UserIcon className="w-10 h-10 text-cyan-400 mx-auto" />
@@ -124,33 +110,33 @@ export const ProfilePage: React.FC<{ openLoginModal: () => void }> = ({ openLogi
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1 flex items-center gap-2.5">
           <UserIcon className="w-7 h-7 text-cyan-400" />
-          <span>{activeUser?.fullName}</span>
+          <span>{user?.fullName}</span>
         </h1>
         <p className="text-xs text-slate-400 mt-1">
-          @{activeUser?.username} ·{' '}
-          {activeUser?.role === 'super_admin'
+          @{user?.username} ·{' '}
+          {user?.role === 'super_admin'
             ? 'Super Administrator'
-            : activeUser?.role === 'admin'
+            : user?.role === 'admin'
             ? 'Administrator'
-            : activeUser?.role === 'teacher'
-            ? `O‘qituvchi${activeUser?.subject ? ` (${activeUser.subject})` : ''}`
-            : `O‘quvchi${activeUser?.className ? ` (${activeUser.className})` : ''}`}
+            : user?.role === 'teacher'
+            ? `O‘qituvchi${user?.subject ? ` (${user.subject})` : ''}`
+            : `O‘quvchi${user?.className ? ` (${user.className})` : ''}`}
         </p>
       </div>
 
       {/* Activity Summary */}
-      <div className="grid grid-cols-3 gap-4">
-        <div className="glass-card rounded-2xl p-4">
-          <div className="text-xs text-slate-400">Smart Reportlar</div>
-          <div className="text-2xl font-extrabold text-white tabular-nums mt-1">{summary.reports}</div>
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="glass-card rounded-2xl p-3 sm:p-4">
+          <div className="text-[11px] sm:text-xs text-slate-400 truncate">Smart Reportlar</div>
+          <div className="text-xl sm:text-2xl font-extrabold text-white tabular-nums mt-1">{summary.reports}</div>
         </div>
-        <div className="glass-card rounded-2xl p-4">
-          <div className="text-xs text-slate-400">Yozilgan tadbirlar</div>
-          <div className="text-2xl font-extrabold text-white tabular-nums mt-1">{summary.events}</div>
+        <div className="glass-card rounded-2xl p-3 sm:p-4">
+          <div className="text-[11px] sm:text-xs text-slate-400 truncate">Yozilgan tadbirlar</div>
+          <div className="text-xl sm:text-2xl font-extrabold text-white tabular-nums mt-1">{summary.events}</div>
         </div>
-        <div className="glass-card rounded-2xl p-4">
-          <div className="text-xs text-slate-400">Student Voice</div>
-          <div className="text-2xl font-extrabold text-white tabular-nums mt-1">{summary.proposals}</div>
+        <div className="glass-card rounded-2xl p-3 sm:p-4">
+          <div className="text-[11px] sm:text-xs text-slate-400 truncate">Student Voice</div>
+          <div className="text-xl sm:text-2xl font-extrabold text-white tabular-nums mt-1">{summary.proposals}</div>
         </div>
       </div>
 
@@ -176,32 +162,29 @@ export const ProfilePage: React.FC<{ openLoginModal: () => void }> = ({ openLogi
             <input
               type="text"
               required
-              disabled={isDemoMode}
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-white/10 text-white disabled:opacity-50"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-white/10 text-white"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-slate-300 font-semibold mb-1">Sinf</label>
               <input
                 type="text"
-                disabled={isDemoMode}
                 value={className}
                 onChange={(e) => setClassName(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-white/10 text-white disabled:opacity-50"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-white/10 text-white"
               />
             </div>
             <div>
               <label className="block text-slate-300 font-semibold mb-1">Email</label>
               <input
                 type="email"
-                disabled={isDemoMode}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-white/10 text-white disabled:opacity-50"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-white/10 text-white"
               />
             </div>
           </div>
@@ -210,20 +193,19 @@ export const ProfilePage: React.FC<{ openLoginModal: () => void }> = ({ openLogi
             <label className="block text-slate-300 font-semibold mb-1">Qisqacha ma’lumot</label>
             <textarea
               rows={3}
-              disabled={isDemoMode}
               value={bio}
               onChange={(e) => setBio(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-white/10 text-white disabled:opacity-50"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-white/10 text-white"
             />
           </div>
 
           <button
             type="submit"
-            disabled={savingProfile || isDemoMode}
+            disabled={savingProfile}
             className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold inline-flex items-center justify-center gap-2 disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
-            <span>{isDemoMode ? 'Demo rejimda tahrirlanmaydi' : savingProfile ? 'Saqlanmoqda...' : 'Saqlash'}</span>
+            <span>{savingProfile ? 'Saqlanmoqda...' : 'Saqlash'}</span>
           </button>
         </form>
 
@@ -249,10 +231,9 @@ export const ProfilePage: React.FC<{ openLoginModal: () => void }> = ({ openLogi
             <input
               type="password"
               required
-              disabled={isDemoMode}
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-white/10 text-white disabled:opacity-50"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-white/10 text-white"
             />
           </div>
           <div>
@@ -261,16 +242,15 @@ export const ProfilePage: React.FC<{ openLoginModal: () => void }> = ({ openLogi
               type="password"
               required
               minLength={6}
-              disabled={isDemoMode}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-white/10 text-white disabled:opacity-50"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#080F24] border border-white/10 text-white"
             />
           </div>
 
           <button
             type="submit"
-            disabled={savingPwd || isDemoMode}
+            disabled={savingPwd}
             className="w-full py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/10 text-white font-bold disabled:opacity-50"
           >
             {savingPwd ? 'Yangilanmoqda...' : 'Parolni yangilash'}

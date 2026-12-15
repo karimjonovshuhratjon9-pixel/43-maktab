@@ -318,7 +318,7 @@ export const AdminSettings: React.FC = () => {
       <div className="bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-800 space-y-6">
         <h3 className="font-extrabold text-base text-white flex items-center gap-2">
           <Clock className="w-4 h-4 text-emerald-500" />
-          Dars va Qo‘ng‘iroqlar Tartibi (Markaziy Algoritm)
+          Dars va Qo‘ng‘iroqlar Tartibi (Markaziy Jadval Tizimi)
         </h3>
 
         <form onSubmit={handleSaveSchoolInfo} className="space-y-4">

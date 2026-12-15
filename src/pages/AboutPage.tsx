@@ -139,7 +139,7 @@ export const AboutPage: React.FC = () => {
               </span>
               <h4 className="text-lg font-extrabold text-white">{data.school.creator}</h4>
               <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                43-maktab rasmiy web-platformasi dasturchisi va raqamli ekotizim me’mori.
+                43-maktab rasmiy web-platformasi va raqamli ta’lim ekotizimi yaratuvchisi.
               </p>
             </div>
           </div>
@@ -164,7 +164,7 @@ export const AboutPage: React.FC = () => {
           </div>
           <h3 className="text-xl font-extrabold text-white">Asosiy maqsadlar</h3>
           <p className="text-sm text-slate-300 leading-relaxed">
-            O‘quvchilarning tanqidiy fikrlashi, IT va zamonaviy texnologiyalar bo‘yicha salohiyatini rivojlantirish.
+            O‘quvchilarning mustaqil fikrlashi, barcha fanlardan chuqur bilim olishi va zamonaviy ko‘nikmalarini rivojlantirish.
           </p>
         </div>
 

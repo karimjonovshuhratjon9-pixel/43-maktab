@@ -4,14 +4,11 @@ import { useAuth } from '../../context/AuthContext.tsx';
 import { LibraryCategory, LibraryResource, LibraryResourceType } from '../../types/index.ts';
 
 const CATEGORIES: LibraryCategory[] = [
-  'IT',
-  'AI',
-  'Dasturlash',
-  'Informatika',
   'Fanlar',
   'Elektron kitoblar',
-  'Video darslar',
   "Qo'llanmalar",
+  'Video darslar',
+  'Informatika',
 ];
 const TYPES: LibraryResourceType[] = ['PDF', 'Video', 'Maqola', "Qo'llanma", 'Taqdimot'];
 
@@ -26,7 +23,7 @@ export const AdminLibrary: React.FC = () => {
   const [form, setForm] = useState({
     title: '',
     description: '',
-    category: 'IT' as LibraryCategory,
+    category: 'Fanlar' as LibraryCategory,
     resourceType: 'PDF' as LibraryResourceType,
     author: "43-Maktab Ma'muriyati",
     fileUrl: '',
@@ -53,9 +50,9 @@ export const AdminLibrary: React.FC = () => {
     setForm({
       title: '',
       description: '',
-      category: 'IT',
+      category: 'Fanlar',
       resourceType: 'PDF',
-      author: "43-Maktab IT Kafedrasi",
+      author: "43-Maktab Ma'muriyati",
       fileUrl: '',
       externalUrl: '',
       previewText: '',
@@ -124,7 +121,7 @@ export const AdminLibrary: React.FC = () => {
             <span>Digital Library Boshqaruvi</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            Elektron kitoblar, IT/AI qo‘llanmalar va o‘quv resurslarini yuklash
+            Elektron kitoblar, darsliklar, fan qo‘llanmalari va o‘quv resurslarini yuklash
           </p>
         </div>
 
@@ -200,7 +197,7 @@ export const AdminLibrary: React.FC = () => {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-slate-300 font-semibold mb-1">Kategoriya</label>
                 <select
@@ -223,7 +220,7 @@ export const AdminLibrary: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-slate-300 font-semibold mb-1">Muallif</label>
                 <input

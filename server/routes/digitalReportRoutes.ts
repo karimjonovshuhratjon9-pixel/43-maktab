@@ -6,7 +6,7 @@ import { sanitizeText, normalizeSafeUrl } from '../utils/validators.ts';
 
 const router = Router();
 
-const VALID_TYPES: DigitalReportType[] = ['IT faoliyati', 'AI faoliyati', 'Tadbirlar', 'Digital initiatives'];
+const VALID_TYPES: DigitalReportType[] = ["Ta'lim faoliyati", 'Maktab hayoti', 'Tadbirlar', 'Digital initiatives', 'IT faoliyati', 'AI faoliyati'];
 const VALID_PERIODS: DigitalReportPeriod[] = ['Oylik', 'Choraklik'];
 const VALID_STATUSES: DigitalReportStatus[] = ['published', 'draft', 'archived'];
 
@@ -46,7 +46,7 @@ router.post('/', requireAdmin, (req: AuthenticatedRequest, res: Response) => {
     const title = sanitizeText(req.body.title, 200);
     const summary = sanitizeText(req.body.summary, 3000);
     const periodLabel = sanitizeText(req.body.periodLabel, 100);
-    const reportType = VALID_TYPES.includes(req.body.reportType) ? req.body.reportType : 'IT faoliyati';
+    const reportType = VALID_TYPES.includes(req.body.reportType) ? req.body.reportType : "Ta'lim faoliyati";
     const periodType = VALID_PERIODS.includes(req.body.periodType) ? req.body.periodType : 'Oylik';
     const status = VALID_STATUSES.includes(req.body.status) ? req.body.status : 'published';
 

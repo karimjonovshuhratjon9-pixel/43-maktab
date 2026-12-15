@@ -21,13 +21,11 @@ import {
   X,
   PanelLeftClose,
   PanelLeftOpen,
-  Sparkles,
   CheckCheck,
   Crown,
   BookOpenCheck,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
-import { useDemo } from '../context/DemoContext.tsx';
 import { EcosystemNotification, GlobalSearchResult } from '../types/index.ts';
 import emblemImage from '../assets/images/school_emblem_43_1796051938292.jpg';
 
@@ -70,14 +68,6 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
   children,
 }) => {
   const { user, isSuperAdmin, isAdmin, isTeacher, isAuthenticated, logout, authFetch } = useAuth();
-  const {
-    isDemoMode,
-    demoUser,
-    exitDemoMode,
-    demoNotifications,
-    markDemoNotificationRead,
-    markAllDemoNotificationsRead,
-  } = useDemo();
 
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -93,7 +83,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
   const notifRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
 
-  const activeUser = isDemoMode ? demoUser : user;
+  const activeUser = user;
 
   // Format Uzbek date
   const todayLabel = new Intl.DateTimeFormat('uz-UZ', {
@@ -102,13 +92,8 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
     year: 'numeric',
   }).format(new Date());
 
-  // Fetch notifications when authenticated (or sync demo notifications)
+  // Fetch notifications when authenticated
   useEffect(() => {
-    if (isDemoMode) {
-      setNotifications(demoNotifications);
-      setUnreadCount(demoNotifications.filter((n) => !n.isRead).length);
-      return;
-    }
     if (!isAuthenticated) {
       setNotifications([]);
       setUnreadCount(0);
@@ -123,7 +108,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
         }
       })
       .catch(() => {});
-  }, [isDemoMode, isAuthenticated, demoNotifications, currentRoute, authFetch]);
+  }, [isAuthenticated, currentRoute, authFetch]);
 
   // Debounced global search
   useEffect(() => {
@@ -154,20 +139,12 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
   }, []);
 
   const handleMarkRead = async (id: string) => {
-    if (isDemoMode) {
-      markDemoNotificationRead(id);
-      return;
-    }
     await authFetch(`/api/notifications/${id}/read`, { method: 'PATCH' });
     setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)));
     setUnreadCount((c) => Math.max(0, c - 1));
   };
 
   const handleMarkAllRead = async () => {
-    if (isDemoMode) {
-      markAllDemoNotificationsRead();
-      return;
-    }
     await authFetch('/api/notifications/read-all', { method: 'PATCH' });
     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
     setUnreadCount(0);
@@ -178,9 +155,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
     setMobileOpen(false);
   };
 
-  const roleLabel = isDemoMode
-    ? 'Demo Rejim'
-    : isSuperAdmin
+  const roleLabel = isSuperAdmin
     ? 'Super Administrator'
     : isAdmin
     ? 'Administrator'
@@ -203,7 +178,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
       {/* Collapsible Glassmorphism Sidebar */}
       <aside
         className={`no-print fixed inset-y-0 left-0 z-50 lg:sticky lg:top-0 lg:h-screen flex flex-col justify-between glass-panel border-r border-white/10 transition-all duration-200 shrink-0 ${
-          collapsed ? 'w-20' : 'w-68'
+          collapsed ? 'w-20' : 'w-64'
         } ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
         <div className="flex flex-col min-h-0 flex-1">
@@ -298,7 +273,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
                 {!collapsed && <span className="truncate">Maktab rasmiy sayti</span>}
               </button>
 
-              {isSuperAdmin && !isDemoMode && (
+              {isSuperAdmin && (
                 <button
                   type="button"
                   onClick={() => handleSelectNav('super-admin')}
@@ -312,7 +287,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
                 </button>
               )}
 
-              {isAdmin && !isDemoMode && (
+              {isAdmin && (
                 <button
                   type="button"
                   onClick={() => handleSelectNav('admin')}
@@ -326,7 +301,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
                 </button>
               )}
 
-              {isTeacher && !isDemoMode && (
+              {isTeacher && (
                 <button
                   type="button"
                   onClick={() => handleSelectNav('teacher')}
@@ -345,21 +320,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
 
         {/* Footer Auth Control */}
         <div className="p-3 border-t border-white/10">
-          {isDemoMode ? (
-            <button
-              type="button"
-              onClick={() => {
-                exitDemoMode();
-                navigate('login');
-              }}
-              className={`w-full flex items-center gap-2.5 py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-bold transition-colors ${
-                collapsed ? 'justify-center' : 'justify-center'
-              }`}
-            >
-              <LogOut className="w-4 h-4 shrink-0" />
-              {!collapsed && <span>Demo rejimdan chiqish</span>}
-            </button>
-          ) : isAuthenticated ? (
+          {isAuthenticated ? (
             <button
               type="button"
               onClick={() => {
@@ -382,7 +343,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
               }`}
             >
               <LogIn className="w-4 h-4 shrink-0" />
-              {!collapsed && <span>Kirish / Ro‘yxatdan o‘tish</span>}
+              {!collapsed && <span>Tizimga kirish</span>}
             </button>
           )}
         </div>
@@ -390,44 +351,21 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Demo Banner */}
-        {isDemoMode && (
-          <div className="no-print bg-gradient-to-r from-violet-950/90 via-blue-950/90 to-cyan-950/90 border-b border-cyan-500/30 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2 text-cyan-200">
-              <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
-              <span className="font-bold">DEMO REJIM (Musobaqa namoyishi):</span>
-              <span className="text-slate-300">
-                Ko‘rsatilayotgan ma’lumotlar namunaviy demo datasetdir va haqiqiy maktab bazasini o‘zgartirmaydi.
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                exitDemoMode();
-                navigate('login');
-              }}
-              className="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors whitespace-nowrap"
-            >
-              Haqiqiy kirishga o‘tish
-            </button>
-          </div>
-        )}
-
         {/* Top Header */}
         <header className="no-print sticky top-0 z-30 glass-panel border-b border-white/10 px-4 sm:px-6 py-3">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center justify-between gap-2.5 sm:gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Menyuni ochish"
-                className="lg:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200"
+                className="lg:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 shrink-0"
               >
                 <Menu className="w-5 h-5" />
               </button>
 
               {/* Global Search */}
-              <div ref={searchRef} className="relative w-48 sm:w-72 md:w-88">
+              <div ref={searchRef} className="relative flex-1 min-w-0 max-w-xs sm:max-w-sm">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -492,7 +430,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
                 </button>
 
                 {notifOpen && (
-                  <div className="absolute right-0 mt-2 w-80 sm:w-96 glass-panel rounded-2xl border border-white/15 p-3 shadow-2xl z-50">
+                  <div className="fixed sm:absolute inset-x-4 sm:inset-x-auto sm:right-0 top-16 sm:top-auto sm:mt-2 sm:w-96 glass-panel rounded-2xl border border-white/15 p-3 shadow-2xl z-50">
                     <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-white/10">
                       <span className="text-xs font-bold text-white">Bildirishnomalar</span>
                       {unreadCount > 0 && (
@@ -506,7 +444,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
                         </button>
                       )}
                     </div>
-                    {!isAuthenticated && !isDemoMode ? (
+                    {!isAuthenticated ? (
                       <div className="p-4 text-center text-xs text-slate-400">
                         Shaxsiy bildirishnomalarni ko‘rish uchun tizimga kiring.
                       </div>
@@ -576,7 +514,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
                       <UserIcon className="w-4 h-4 text-cyan-400" />
                       <span>Profil va sozlamalar</span>
                     </button>
-                    {isSuperAdmin && !isDemoMode && (
+                    {isSuperAdmin && (
                       <button
                         type="button"
                         onClick={() => {
@@ -589,7 +527,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
                         <span>Super Admin Panel</span>
                       </button>
                     )}
-                    {isAdmin && !isDemoMode && (
+                    {isAdmin && (
                       <button
                         type="button"
                         onClick={() => {
@@ -602,7 +540,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
                         <span>Admin panel</span>
                       </button>
                     )}
-                    {isTeacher && !isDemoMode && (
+                    {isTeacher && (
                       <button
                         type="button"
                         onClick={() => {
@@ -615,7 +553,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
                         <span>O‘qituvchi Paneli</span>
                       </button>
                     )}
-                    {isAuthenticated && !isDemoMode ? (
+                    {isAuthenticated ? (
                       <button
                         type="button"
                         onClick={() => {
@@ -628,7 +566,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
                         <LogOut className="w-4 h-4" />
                         <span>Chiqish</span>
                       </button>
-                    ) : !isDemoMode ? (
+                    ) : (
                       <button
                         type="button"
                         onClick={() => {
@@ -640,7 +578,7 @@ export const EcosystemLayout: React.FC<EcosystemLayoutProps> = ({
                         <LogIn className="w-4 h-4" />
                         <span>Tizimga kirish</span>
                       </button>
-                    ) : null}
+                    )}
                   </div>
                 )}
               </div>

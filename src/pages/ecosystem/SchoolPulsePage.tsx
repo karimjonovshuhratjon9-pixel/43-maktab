@@ -1,20 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Activity, BookOpen, Bot, CalendarDays, AlertTriangle, Megaphone, FileBarChart2, RefreshCw } from 'lucide-react';
-import { useDemo } from '../../context/DemoContext.tsx';
 import { SchoolPulseData } from '../../types/index.ts';
 import { ChartDatum, PulseBarChart, PulseDonutChart, PulseLineChart } from '../../components/PulseCharts.tsx';
 
 export const SchoolPulsePage: React.FC = () => {
-  const { isDemoMode, demoPulse } = useDemo();
   const [pulse, setPulse] = useState<SchoolPulseData | null>(null);
   const [loading, setLoading] = useState(true);
 
   const loadPulse = () => {
-    if (isDemoMode) {
-      setPulse(demoPulse);
-      setLoading(false);
-      return;
-    }
     setLoading(true);
     fetch('/api/pulse')
       .then((r) => (r.ok ? r.json() : null))
@@ -27,7 +20,7 @@ export const SchoolPulsePage: React.FC = () => {
 
   useEffect(() => {
     loadPulse();
-  }, [isDemoMode, demoPulse]);
+  }, []);
 
   const toChartData = (record: Record<string, number> | undefined): ChartDatum[] => {
     if (!record) return [];
@@ -55,14 +48,14 @@ export const SchoolPulsePage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="text-xs font-mono uppercase tracking-widest text-cyan-400">
-            {isDemoMode ? 'DEMO DATASET · NAMUNA' : 'REAL VAQT STATISTIKASI'}
+            REAL VAQT STATISTIKASI
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1 flex items-center gap-2.5">
             <Activity className="w-7 h-7 text-cyan-400" />
             <span>School Pulse</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Maktabning raqamli faoliyati, IT tashabbuslar, tadbirlar, kutubxona va murojaatlar tahlili.
+            Maktabning ta’lim faoliyati, tadbirlar, elektron kutubxona va murojaatlar bo‘yicha real vaqt tahlili.
           </p>
         </div>
 

@@ -354,6 +354,18 @@ class DatabaseService {
     return true;
   }
 
+  public deleteUser(userId: string): boolean {
+    if (!this.db) return false;
+    const prevLen = this.db.users.length;
+    this.db.users = this.db.users.filter((u) => u.id !== userId);
+    if (this.db.users.length === prevLen) return false;
+    if (this.db.teacherClasses) {
+      this.db.teacherClasses = this.db.teacherClasses.filter((tc) => tc.teacherId !== userId);
+    }
+    this.save();
+    return true;
+  }
+
   public updateUserProfile(
     userId: string,
     updates: Partial<Pick<User, 'fullName' | 'className' | 'email' | 'bio' | 'phone' | 'subject' | 'preferences'>>

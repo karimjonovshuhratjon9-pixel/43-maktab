@@ -372,7 +372,7 @@ export interface StudentVoiceProposal {
   updatedAt: string;
 }
 
-export type DigitalReportType = 'IT faoliyati' | 'AI faoliyati' | 'Tadbirlar' | 'Digital initiatives';
+export type DigitalReportType = "Ta'lim faoliyati" | 'Maktab hayoti' | 'Tadbirlar' | 'Digital initiatives' | 'IT faoliyati' | 'AI faoliyati';
 export type DigitalReportPeriod = 'Oylik' | 'Choraklik';
 export type DigitalReportStatus = 'published' | 'draft' | 'archived';
 

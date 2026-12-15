@@ -7,10 +7,9 @@ import emblemImage from '../assets/images/school_emblem_43_1796051938292.jpg';
 interface LoginPageProps {
   navigate: (route: string) => void;
   onSuccess: (role: UserRole, targetClass?: string) => void;
-  onDemoEnter: () => void;
 }
 
-export const LoginPage: React.FC<LoginPageProps> = ({ navigate, onSuccess, onDemoEnter }) => {
+export const LoginPage: React.FC<LoginPageProps> = ({ navigate, onSuccess }) => {
   return (
     <div className="min-h-screen ecosystem-ambient text-slate-100 flex flex-col justify-between p-4 sm:p-8 relative overflow-hidden">
       {/* Top Bar */}
@@ -50,7 +49,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ navigate, onSuccess, onDem
               Rasmiy Maktab Web Platformasi
             </h2>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              43-umumiy o‘rta ta’lim maktabining IT, sun’iy intellekt, raqamli xizmatlar, tadbirlar va ta’lim resurslarini birlashtiruvchi yagona ekotizim.
+              43-umumiy o‘rta ta’lim maktabining dars jadvali, elektron kutubxona, tadbirlar, AI yordamchi va ta’lim xizmatlarini birlashtiruvchi yagona platforma.
             </p>
           </div>
 
@@ -80,7 +79,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ navigate, onSuccess, onDem
         </div>
 
         <div className="lg:col-span-7">
-          <AuthCard onSuccess={onSuccess} onDemoEnter={onDemoEnter} />
+          <AuthCard onSuccess={onSuccess} />
         </div>
       </div>
 
