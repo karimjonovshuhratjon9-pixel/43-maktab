@@ -58,8 +58,8 @@ npm install
 Loyihaning ildiz papkasida `.env` faylini yarating:
 ```env
 PORT=3000
-ADMIN_USERNAME=ShuhratjonDEV
-ADMIN_PASSWORD=admin2011
+ADMIN_USERNAME=
+ADMIN_PASSWORD=
 JWT_SECRET=your-secure-jwt-secret-key
 ```
 
